@@ -2,6 +2,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import LightRaysWrapper from "@/components/ui/light-rays-wrapper";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./exposure-fonts.css";
 import "./globals.css";
 
@@ -117,6 +118,27 @@ export default function RootLayout({
         />
       </head>
       <body className={`${satoshi.variable} ${exposure.variable}`}>
+        {/* Google Tag Manager */}
+        <Script
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-P2GVBXWJ"
+        />
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-P2GVBXWJ"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+
         {/* Comprehensive Schema.org JSON-LD for SEO & AEO (Answer Engine Optimization) */}
         <script
           type="application/ld+json"
