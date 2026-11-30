@@ -65,10 +65,10 @@ export const projects: Project[] = [
     description: "Landscaping service platform with scroll animations & mobile-first design",
     longDescription:
       "A premium landscaping portfolio and service website featuring interactive scroll animations, dynamic routing, and a responsive mobile-first design built on Next.js, TypeScript, and Tailwind CSS.",
-    image: "/images/favicon-gen.png",
+    image: "/images/greenscape.png",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Motion"],
     video: undefined,
-    url: "https://github.com/soufianehamdach28/GreenScape",
+    url: "https://greenscape-beige.vercel.app/",
     featured: true,
   },
   {
@@ -77,10 +77,10 @@ export const projects: Project[] = [
     description: "Interactive text analyzer & manipulation tool with Speech Synthesis",
     longDescription:
       "A fast, lightweight text analyzer and manipulation tool built with React. Features case conversions, number and link extraction, speech synthesis audio playback, real-time metrics, and dark mode.",
-    image: "/images/og-checker.png",
+    image: "/images/wordweaver.png",
     tags: ["React", "JavaScript", "Web Speech API", "Bootstrap"],
     video: undefined,
-    url: "https://github.com/soufianehamdach28/WordWeaver",
+    url: "https://wordweaver-chi.vercel.app/",
     featured: false,
   },
   {
