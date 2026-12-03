@@ -1,0 +1,115 @@
+"use client";
+
+import ResumeDropdown from "@/components/resume-dropdown";
+import {
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+} from "@/components/ui/svg-icons";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { motion } from "motion/react";
+import { useState } from "react";
+
+const EMAIL = "soufiane.hamdach28@gmail.com";
+
+export default function ContactSection() {
+  const [copied, setCopied] = useState(false);
+  const [isMailHovered, setIsMailHovered] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
+
+  return (
+    <section id="CONTACT" className="scroll-mt-16 lg:scroll-mt-24">
+      <p className="text-foreground mb-4 font-bold text-xl">Get in Touch</p>
+
+      <p className="text-lg text-muted mb-8 leading-relaxed">
+        Have an exciting project, freelance inquiry, or full-time opportunity?
+        I&apos;m always open to discussing new ideas and building something{" "}
+        <span
+          className="italic font-exposure text-foreground"
+          style={{ fontFamily: "Exposure-30" }}
+        >
+          meaningful
+        </span>{" "}
+        together.
+      </p>
+
+      <div className="flex flex-wrap items-center gap-3 mb-12">
+        <a
+          href={`mailto:${EMAIL}`}
+          onMouseEnter={() => setIsMailHovered(true)}
+          onMouseLeave={() => setIsMailHovered(false)}
+          className="group inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background hover:opacity-90 active:scale-[0.97] transition-all duration-150"
+        >
+          <MailIcon size={16} />
+          <span>Say Hello</span>
+          <motion.span
+            className="inline-flex items-center"
+            animate={{
+              x: isMailHovered ? 2 : 0,
+              y: isMailHovered ? -2 : 0,
+            }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+          >
+            <ArrowUpRight className="h-4 w-4" />
+          </motion.span>
+        </a>
+
+        <button
+          type="button"
+          onClick={handleCopyEmail}
+          aria-label="Copy email address"
+          className="inline-flex items-center gap-2 rounded-lg border border-foreground/10 bg-foreground/5 px-3.5 py-2 text-sm text-muted hover:text-foreground hover:bg-foreground/10 hover:border-foreground/20 active:scale-[0.97] transition-all duration-150 cursor-pointer"
+        >
+          {copied ? (
+            <>
+              <Check className="h-3.5 w-3.5 text-primary" />
+              <span className="text-foreground">Copied!</span>
+            </>
+          ) : (
+            <>
+              <Copy className="h-3.5 w-3.5" />
+              <span>{EMAIL}</span>
+            </>
+          )}
+        </button>
+
+        <ResumeDropdown placement="top" label="Resume / CV" />
+      </div>
+
+      <footer className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-foreground/10 pt-6 text-sm text-muted">
+        <p>Soufiane Hamdach · Based in Morocco</p>
+        <div className="flex items-center gap-4">
+          <a
+            href="https://www.linkedin.com/in/soufianehamdach/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors duration-200"
+          >
+            <LinkedInIcon size={18} />
+            <span>LinkedIn</span>
+          </a>
+          <a
+            href="https://github.com/soufianehamdach28"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors duration-200"
+          >
+            <GitHubIcon size={18} />
+            <span>GitHub</span>
+          </a>
+        </div>
+      </footer>
+    </section>
+  );
+}

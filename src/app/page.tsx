@@ -1,3 +1,4 @@
+import ContactSection from "@/components/contact-section";
 import EducationContainer from "@/components/education/container";
 import ExperienceContainer from "@/components/experience/container";
 import HeroSection from "@/components/hero-section";
@@ -24,8 +25,11 @@ export default function Home() {
         <Reveal delay={0.45}>
           <EducationContainer />
         </Reveal>
+        <Reveal delay={0.5} className="relative z-20">
+          <ContactSection />
+        </Reveal>
         {/* Spotify / Music Card preserved and commented out (uncomment if you add Spotify API credentials) */}
-        {/* <Reveal delay={0.5}>
+        {/* <Reveal delay={0.55}>
           <MusicCard spotifyTopTrack />
         </Reveal> */}
       </div>
