@@ -1,3 +1,4 @@
+import MaintenancePage from "@/components/maintenance-page";
 import { ThemeProvider } from "@/components/theme-provider";
 import LightRaysWrapper from "@/components/ui/light-rays-wrapper";
 import type { Metadata } from "next";
@@ -5,6 +6,12 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import "./exposure-fonts.css";
 import "./globals.css";
+
+// Set to false when you're ready to show the full portfolio in production.
+// In local development (`bun dev`), your full portfolio is always displayed.
+const MAINTENANCE_MODE = true;
+const isMaintenanceActive =
+  MAINTENANCE_MODE && process.env.NODE_ENV === "production";
 
 const satoshi = localFont({
   src: [
@@ -213,7 +220,7 @@ export default function RootLayout({
           <div className="fixed inset-0 pointer-events-none z-0">
             <LightRaysWrapper />
           </div>
-          {children}
+          {isMaintenanceActive ? <MaintenancePage /> : children}
         </ThemeProvider>
       </body>
     </html>
