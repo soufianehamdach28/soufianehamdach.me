@@ -18,7 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: "https://soufianehamdach.me", lastModified: new Date() },
     { url: "https://soufianehamdach.me/projects", lastModified: new Date() },
-    { url: "https://soufianehamdach.me/playground", lastModified: new Date() },
     ...projectUrls,
     ...playgroundUrls,
   ];

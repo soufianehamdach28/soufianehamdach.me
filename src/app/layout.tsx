@@ -9,7 +9,7 @@ import "./globals.css";
 
 // Set to false when you're ready to show the full portfolio in production.
 // In local development (`bun dev`), your full portfolio is always displayed.
-const MAINTENANCE_MODE = true;
+const MAINTENANCE_MODE = false;
 const isMaintenanceActive =
   MAINTENANCE_MODE && process.env.NODE_ENV === "production";
 

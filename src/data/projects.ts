@@ -17,7 +17,7 @@ export const projects: Project[] = [
     description: "AI mobile learning assistant with summaries, quizzes & citations",
     longDescription:
       "A mobile learning assistant application. Import courses in PDF or TXT format and let AI summarize content, generate flashcards, create adaptive quizzes, and answer questions with citations.",
-    image: "/images/rnmotion.png",
+    image: "/images/smartstudy-ai.png",
     tags: ["React Native", "NestJS", "PostgreSQL", "Prisma", "BullMQ", "LLM"],
     video: undefined,
     url: "https://github.com/soufianehamdach28/SmartStudy-AI",
@@ -41,7 +41,7 @@ export const projects: Project[] = [
     description: "MCP server & web application for public Shopify product catalogs",
     longDescription:
       "Model Context Protocol (MCP) server and browser UI for searching public Shopify product catalogs. Allows browsing any store, filtering collections, and connecting Claude or AI agent workflows directly.",
-    image: "/images/themegen.png",
+    image: "/images/shopify-product-mcp.png",
     tags: ["TypeScript", "MCP", "AI Agents", "Next.js", "Shopify API"],
     video: undefined,
     url: "https://github.com/soufianehamdach28/shopify-product-mcp",
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     description: "Mobile marketplace connecting clients with verified pros in Morocco",
     longDescription:
       "A premium mobile marketplace connecting individuals with certified service professionals across Morocco. Features real-time chat, quote requests, portfolio showcases, and geolocation-based discovery.",
-    image: "/images/movati.jpg",
+    image: "/images/mutqan.png",
     tags: ["React Native", "TypeScript", "Mobile", "Real-Time Chat", "Geolocation"],
     video: undefined,
     url: "https://github.com/soufianehamdach28/Mutqan",
@@ -89,7 +89,7 @@ export const projects: Project[] = [
     description: "Full-stack link aggregation & bio-link platform with Express & React",
     longDescription:
       "A full-stack link management and bio-link web application. Features custom link collections, click analytics, and clean REST API integration built with Express.js and modern frontend UI.",
-    image: "/images/medley.jpg",
+    image: "/images/5link.png",
     tags: ["Express.js", "React", "Node.js", "REST API", "JavaScript"],
     video: undefined,
     url: "https://github.com/soufianehamdach28/5link",
