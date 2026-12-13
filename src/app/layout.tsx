@@ -1,6 +1,6 @@
 import MaintenancePage from "@/components/maintenance-page";
 import { ThemeProvider } from "@/components/theme-provider";
-import LightRaysWrapper from "@/components/ui/light-rays-wrapper";
+import SnowfallWrapper from "@/components/ui/snowfall-wrapper";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
@@ -217,9 +217,7 @@ export default function RootLayout({
           defaultTheme="system"
           enableSystem
         >
-          <div className="fixed inset-0 pointer-events-none z-0">
-            <LightRaysWrapper />
-          </div>
+          <SnowfallWrapper />
           {isMaintenanceActive ? <MaintenancePage /> : children}
         </ThemeProvider>
       </body>
