@@ -20,6 +20,9 @@ export async function generateMetadata({
   return {
     title: item.title,
     description: item.description,
+    alternates: {
+      canonical: `/playground/${item.slug}`,
+    },
     openGraph: {
       title: `${item.title} — Soufiane Hamdach`,
       description: item.description,

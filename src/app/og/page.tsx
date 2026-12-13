@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import LightRays from "@/components/ui/light-rays";
+
+export const metadata: Metadata = {
+  title: "OG",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function OGPage() {
   return (

@@ -48,6 +48,9 @@ const exposure = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://soufianehamdach.me"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Soufiane Hamdach — Full Stack Developer & Mobile Engineer",
     template: "%s — Soufiane Hamdach",
