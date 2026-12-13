@@ -24,15 +24,15 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: "Social Network Platform",
+    title: "Sayplaza",
     slug: "social-network",
-    description: "Real-time social platform with NestJS, WebSockets, and Next.js",
+    description: "Real-time social network with E2EE chat, NestJS, Socket.IO & Next.js",
     longDescription:
-      "A full-stack social networking platform engineered with NestJS, Next.js, and WebSockets. Features real-time direct messaging, dynamic feeds, social reactions, and PostgreSQL persistence with Prisma ORM, containerized with Docker.",
-    image: "/images/focusgrid.png",
-    tags: ["NestJS", "Next.js", "WebSockets", "PostgreSQL", "Docker", "Prisma"],
+      "A full-stack, real-time social networking platform engineered with NestJS, Next.js 16, Socket.IO, PostgreSQL (Prisma + pg_trgm), Redis/BullMQ, and Web Crypto E2EE direct messaging, deployed on AWS EC2 with Docker.",
+    image: "/images/sayplaza.png",
+    tags: ["Next.js", "NestJS", "Socket.IO", "E2EE", "PostgreSQL", "Redis", "Docker"],
     video: undefined,
-    url: "https://github.com/soufianehamdach28/social-network",
+    url: "https://sayplaza.tech",
     featured: true,
   },
   {

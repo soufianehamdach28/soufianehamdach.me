@@ -1,28 +1,31 @@
 ## Overview
 
-**DevConnect** is a full-stack real-time social networking platform designed for modern web communication. It provides seamless social interactions, content sharing, and instant messaging with low-latency WebSockets.
+**Sayplaza** ([sayplaza.tech](https://sayplaza.tech)) is a full-stack, real-time social networking platform built with **Next.js 16 (App Router)**, **NestJS 11**, **PostgreSQL 15 (Prisma + `pg_trgm`)**, **Redis / BullMQ**, **Socket.IO**, and **S3-compatible object storage**. It features end-to-end encrypted direct messaging, live Web Push notifications, communities & events, unified fuzzy search, and Dark/Light themes.
 
 ## The Challenge
 
-Building an interactive social platform requires managing high-concurrency real-time events, scalable data relationships, and responsive UI rendering:
+Building a production-grade social network requires solving real-time concurrency, cryptographic privacy, search relevance, and container reliability simultaneously:
 
-- Implementing bi-directional real-time communication for direct messaging and live notification feeds
-- Modeling complex relational data (users, friendships, posts, reactions, comments) efficiently
-- Guaranteeing consistent environments from development to production through containerization
+- Delivering low-latency direct messaging, typing indicators, presence, and live notifications over WebSockets with per-event rate limiting
+- Protecting 1-on-1 direct messages and media attachments with browser-native Web Crypto E2EE (`ECDH P-256`, `HKDF`, `AES-256-GCM`) and encrypted PIN key backup
+- Modeling a 28-table relational schema (users, follows, blocks, posts, reposts, comments, communities, events, sessions, reports) with fast search and strict visibility rules
+- Running the full multi-container stack reliably in production with isolated Redis cache/queue instances and automated migrations
 
 ## The Solution
 
-I engineered a modular backend with **NestJS** leveraging WebSocket gateways and REST endpoints, backed by **PostgreSQL** and **Prisma ORM** for type-safe data access. The frontend is built with **Next.js** and **Tailwind CSS**, providing instant optimistic updates and responsive UI across all device sizes.
+I architected a modular **NestJS 11** backend paired with a **Next.js 16** App Router frontend and **Zustand** state stores. PostgreSQL 15 with `pg_trgm` GIN indexes powers typo-tolerant unified search across people, posts, and communities; Redis handles O(1) epoch-versioned caching and single-flight stampede protection while a dedicated `noeviction` Redis instance drives BullMQ notification jobs.
 
 ## Key Features
 
-- **Real-Time Chat & Notifications** — Instant one-on-one and group messaging powered by WebSockets.
-- **Intelligent Activity Feed** — Chronological and activity-weighted post aggregation with instant reactions and comments.
-- **Type-Safe Data Layer** — Prisma ORM schema migrations and validation across models.
-- **Dockerized Architecture** — Fully containerized multi-container setup with Docker and Docker Compose.
+- **End-to-End Encrypted Chat (Web Crypto API)** — Automatic 1-on-1 E2EE with AES-256-GCM encrypted media attachments, safety numbers, disappearing messages, and 6-digit PIN backup hardened with server-side envelope encryption.
+- **Real-Time Feeds & Public Previews** — Engagement-ranked feeds, quote reposts, unique post views, and unauthenticated SSR Open Graph previews for shared links.
+- **Communities & Events** — Group discussions, membership controls, and event RSVPs.
+- **Live Notifications & Web Push (VAPID)** — Real-time Socket.IO alerts, granular notification preferences, and browser push notifications with SSRF protection.
+- **Security & Production Ops** — SHA-256 hashed session tokens, Helmet security headers, role-based moderation & reporting, and multi-stage Docker Compose deployment on AWS EC2.
 
 ## Technical Highlights
 
-- **Backend**: NestJS, TypeScript, WebSockets, REST APIs, Prisma ORM, PostgreSQL
-- **Frontend**: Next.js, React, Tailwind CSS, Lucide Icons
-- **DevOps**: Docker, Docker Compose, Git
+- **Backend**: NestJS 11, TypeScript, Socket.IO, Prisma ORM, PostgreSQL 15 (`pg_trgm`), Redis, BullMQ, Silo S3
+- **Frontend**: Next.js 16, React 19, Tailwind CSS v4, Zustand, Web Crypto API, Lucide Icons
+- **DevOps**: Docker, Docker Compose, Nginx + Certbot TLS, GitHub Actions CI, AWS EC2
+- **Source Code**: [github.com/soufianehamdach28/social-network](https://github.com/soufianehamdach28/social-network)
