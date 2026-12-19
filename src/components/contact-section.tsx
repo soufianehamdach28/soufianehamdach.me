@@ -11,15 +11,10 @@ import { ArrowUpRight, Check, Copy, Loader2, RefreshCw, ShieldCheck } from "luci
 import { motion } from "motion/react";
 import { useState } from "react";
 
-const EMAIL_USER = "soufiane.hamdach28";
-const EMAIL_DOMAIN = "gmail.com";
-
 export default function ContactSection() {
-  const { isVerified, status, retry } = useTurnstile();
+  const { isVerified, status, email, retry } = useTurnstile();
   const [copied, setCopied] = useState(false);
   const [isMailHovered, setIsMailHovered] = useState(false);
-
-  const email = isVerified ? `${EMAIL_USER}@${EMAIL_DOMAIN}` : "";
 
   const handleCopyEmail = async () => {
     if (!email) return;

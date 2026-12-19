@@ -1,0 +1,7 @@
+name = "soufiane-portfolio-gate"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://soufianehamdach.me,https://www.soufianehamdach.me,http://localhost:3000"
+ALLOWED_HOSTNAMES = "soufianehamdach.me,www.soufianehamdach.me,localhost"

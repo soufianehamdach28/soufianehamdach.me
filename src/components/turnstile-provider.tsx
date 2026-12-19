@@ -12,16 +12,24 @@ import {
 
 const TURNSTILE_SITE_KEY =
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAGzOrtzjYRboRYKz";
-const GTM_ID = "GTM-P2GVBXWJ";
-const STORAGE_KEY = "cf_turnstile_verified_v1";
+const TURNSTILE_VERIFY_URL =
+  process.env.NEXT_PUBLIC_TURNSTILE_VERIFY_URL ||
+  "https://soufiane-portfolio-gate.vetsho22.workers.dev";
+const STORAGE_KEY = "cf_turnstile_session_v2";
 const TURNSTILE_SCRIPT_ID = "cf-turnstile-script";
 const GTM_SCRIPT_ID = "gtm-verified-script";
 
 type VerificationStatus = "verifying" | "verified" | "error";
 
+interface VerifiedPayload {
+  email: string;
+  gtmId: string;
+}
+
 interface TurnstileContextValue {
   isVerified: boolean;
   status: VerificationStatus;
+  email: string;
   retry: () => void;
 }
 
@@ -52,6 +60,7 @@ declare global {
 const TurnstileContext = createContext<TurnstileContextValue>({
   isVerified: false,
   status: "verifying",
+  email: "",
   retry: () => {},
 });
 
@@ -59,8 +68,8 @@ export function useTurnstile() {
   return useContext(TurnstileContext);
 }
 
-function loadGoogleTagManager() {
-  if (typeof window === "undefined") return;
+function loadGoogleTagManager(gtmId: string) {
+  if (typeof window === "undefined" || !gtmId) return;
   if (document.getElementById(GTM_SCRIPT_ID)) return;
 
   window.dataLayer = window.dataLayer || [];
@@ -73,7 +82,7 @@ function loadGoogleTagManager() {
   const script = document.createElement("script");
   script.id = GTM_SCRIPT_ID;
   script.async = true;
-  script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
   document.head.appendChild(script);
 }
 
@@ -84,18 +93,22 @@ export function TurnstileProvider({
 }) {
   const { resolvedTheme } = useTheme();
   const [status, setStatus] = useState<VerificationStatus>("verifying");
+  const [email, setEmail] = useState("");
   const [attempt, setAttempt] = useState(0);
   const widgetContainerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
 
-  const markVerified = useCallback(() => {
+  const applyVerified = useCallback((payload: VerifiedPayload) => {
     try {
-      sessionStorage.setItem(STORAGE_KEY, "1");
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // sessionStorage unavailable
     }
+    setEmail(payload.email);
     setStatus("verified");
-    loadGoogleTagManager();
+    if (payload.gtmId) {
+      loadGoogleTagManager(payload.gtmId);
+    }
   }, []);
 
   const retry = useCallback(() => {
@@ -105,16 +118,61 @@ export function TurnstileProvider({
 
   useEffect(() => {
     try {
-      if (sessionStorage.getItem(STORAGE_KEY) === "1") {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        markVerified();
-        return;
+      const cached = sessionStorage.getItem(STORAGE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached) as Partial<VerifiedPayload>;
+        if (typeof parsed.email === "string") {
+          // eslint-disable-next-line react-hooks/set-state-in-effect
+          applyVerified({
+            email: parsed.email,
+            gtmId: typeof parsed.gtmId === "string" ? parsed.gtmId : "",
+          });
+          return;
+        }
       }
     } catch {
       // ignore storage errors
     }
 
+    if (!TURNSTILE_VERIFY_URL) {
+      setStatus("error");
+      return;
+    }
+
     let cancelled = false;
+
+    const verifyTokenWithWorker = async (token: string) => {
+      try {
+        const endpoint = TURNSTILE_VERIFY_URL.replace(/\/$/, "") + "/verify";
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token }),
+        });
+
+        if (!res.ok) {
+          if (!cancelled) setStatus("error");
+          return;
+        }
+
+        const data = (await res.json()) as {
+          verified?: boolean;
+          email?: string;
+          gtmId?: string;
+        };
+
+        if (!cancelled && data.verified) {
+          applyVerified({
+            email: data.email || "",
+            gtmId: data.gtmId || "",
+          });
+        } else if (!cancelled) {
+          setStatus("error");
+        }
+      } catch {
+        if (!cancelled) setStatus("error");
+      }
+    };
 
     const mountWidget = () => {
       if (cancelled || !widgetContainerRef.current || !window.turnstile) return;
@@ -134,9 +192,9 @@ export function TurnstileProvider({
           sitekey: TURNSTILE_SITE_KEY,
           theme: resolvedTheme === "light" ? "light" : "dark",
           appearance: "interaction-only",
-          callback: () => {
+          callback: (token: string) => {
             if (!cancelled) {
-              markVerified();
+              void verifyTokenWithWorker(token);
             }
           },
           "error-callback": () => {
@@ -210,12 +268,12 @@ export function TurnstileProvider({
         widgetIdRef.current = null;
       }
     };
-  }, [attempt, markVerified, resolvedTheme]);
+  }, [attempt, applyVerified, resolvedTheme]);
 
   const isVerified = status === "verified";
 
   return (
-    <TurnstileContext.Provider value={{ isVerified, status, retry }}>
+    <TurnstileContext.Provider value={{ isVerified, status, email, retry }}>
       {children}
       {!isVerified && (
         <div
