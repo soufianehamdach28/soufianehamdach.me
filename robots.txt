@@ -1,0 +1,16 @@
+User-Agent: *
+Allow: /
+Disallow: /og
+
+User-Agent: OAI-SearchBot
+User-Agent: GPTBot
+User-Agent: ChatGPT-User
+User-Agent: PerplexityBot
+User-Agent: ClaudeBot
+User-Agent: anthropic-ai
+User-Agent: Google-Extended
+User-Agent: Applebot-Extended
+Allow: /
+Disallow: /og
+
+Sitemap: https://soufianehamdach.me/sitemap.xml

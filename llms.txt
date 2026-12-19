@@ -1,0 +1,39 @@
+# Soufiane Hamdach
+
+> Full Stack Developer & Mobile Engineer based in Morocco specializing in Next.js, React Native, NestJS, PostgreSQL, real-time WebSockets, and AI/MCP tooling.
+
+## About
+Soufiane Hamdach (Hamdach Soufiane) builds production full-stack web applications, cross-platform mobile apps, and AI-integrated developer tools. Open to remote software engineering roles and select freelance engagements.
+
+- Website: https://soufianehamdach.me
+- GitHub: https://github.com/soufianehamdach28
+- LinkedIn: https://www.linkedin.com/in/soufianehamdach/
+- Contact & Bilingual CV (EN/FR): https://soufianehamdach.me/#CONTACT
+
+## Core Stack
+- Frontend & Mobile: Next.js, React, React Native (CLI/Expo), TypeScript, Tailwind CSS
+- Backend & Real-Time: NestJS, Node.js, Express.js, Laravel (PHP), Socket.IO, WebSockets, REST APIs
+- Data & Infrastructure: PostgreSQL, Prisma ORM, MySQL, Redis, BullMQ, Docker, AWS EC2, Nginx
+- AI & Security: Model Context Protocol (MCP), LLM Pipelines, Web Crypto API (E2EE)
+
+## Featured Projects
+- [SmartStudy-AI](https://soufianehamdach.me/projects/smartstudy-ai): Mobile AI learning assistant (React Native, NestJS, PostgreSQL, Prisma, BullMQ, LLM) that turns PDF/TXT courses into summaries, flashcards, quizzes, and cited Q&A.
+- [Sayplaza](https://soufianehamdach.me/projects/social-network): Real-time social network (Next.js 16, NestJS 11, Socket.IO, PostgreSQL + pg_trgm, Redis/BullMQ, Docker) featuring Web Crypto E2EE direct messaging and communities. Live at https://sayplaza.tech.
+- [Shopify Product MCP](https://soufianehamdach.me/projects/shopify-product-mcp): Model Context Protocol (MCP) server and browser UI (TypeScript, MCP, Shopify public JSON endpoints) enabling Claude and AI agents to search and filter Shopify catalogs.
+- [Mutqan — مُتقَن](https://soufianehamdach.me/projects/mutqan): Cross-platform mobile services marketplace for Morocco (React Native, TypeScript) with geolocation discovery, quote requests, and real-time chat.
+- [GreenScape](https://soufianehamdach.me/projects/greenscape): Landscaping service platform (Next.js, TypeScript, Tailwind CSS) with scroll animations and mobile-first design. Live at https://greenscape-beige.vercel.app/.
+
+## Additional Projects
+- [WordWeaver](https://soufianehamdach.me/projects/wordweaver): Interactive text analyzer & Speech Synthesis tool (React, JavaScript). Live at https://wordweaver-chi.vercel.app/.
+- [5link](https://soufianehamdach.me/projects/5link): Full-stack bio-link & link aggregation platform (Express.js, React, Node.js).
+
+## Engineering Blog
+- [Blog Index](https://soufianehamdach.me/blog)
+- [Building End-to-End Encrypted Chat with Web Crypto API in Next.js & NestJS](https://soufianehamdach.me/blog/e2ee-chat-web-crypto-nextjs-nestjs)
+- [Building a Shopify Product Catalog MCP Server for Claude & AI Agents](https://soufianehamdach.me/blog/shopify-product-catalog-mcp-server)
+- [Async AI Study Pipelines in React Native with NestJS, BullMQ, and Redis](https://soufianehamdach.me/blog/async-ai-pipelines-react-native-nestjs-bullmq)
+
+## Full Documentation
+- [Complete Portfolio Context](https://soufianehamdach.me/llms-full.txt)
+- [All Projects](https://soufianehamdach.me/projects)
+- [Sitemap](https://soufianehamdach.me/sitemap.xml)

@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[33769,["/_next/static/chunks/3583e33a5ec807d9.js","/_next/static/chunks/ab460e606072c701.js","/_next/static/chunks/cab50d3ed0c3b39d.js","/_next/static/chunks/7f9f7bf9bac10a4d.js"],"default"]
+3:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/247eb132b7f7b574.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"buildId":"BmpD7ZJROFwgF-VJVg0Ss","rsc":["$","$1","c",{"children":[["$","$L2",null,{"slug":"particle-effects"}],[["$","script","script-0",{"src":"/_next/static/chunks/7f9f7bf9bac10a4d.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null
