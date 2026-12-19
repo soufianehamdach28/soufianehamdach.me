@@ -6,7 +6,7 @@ import { useState } from "react";
 const educationList: Experience[] = [
   {
     role: "Specialized Technician in Digital Development (Full Stack Web)",
-    company: "ISTA Taza",
+    company: "ISTA · OFPPT, Morocco",
     startDate: new Date("2021-09-01"),
     endDate: new Date("2024-07-01"),
     description: (

@@ -6,7 +6,7 @@ import { useState } from "react";
 const experiences: Experience[] = [
   {
     role: "Web Support Specialist",
-    company: "Web Services Support · Oujda",
+    company: "Web Services Support · Morocco",
     startDate: new Date("2025-12-01"),
     endDate: new Date("2026-03-01"),
     description: (
@@ -37,7 +37,7 @@ const experiences: Experience[] = [
   },
   {
     role: "Back-End Developer Intern",
-    company: "Rakops Solution · Taza",
+    company: "Rakops Solution",
     startDate: new Date("2024-08-01"),
     endDate: new Date("2025-05-01"),
     description: (
@@ -49,7 +49,7 @@ const experiences: Experience[] = [
   },
   {
     role: "Software Developer Intern",
-    company: "Yulia Group · Taza",
+    company: "Yulia Group",
     startDate: new Date("2023-04-29"),
     endDate: new Date("2023-07-25"),
     description: (

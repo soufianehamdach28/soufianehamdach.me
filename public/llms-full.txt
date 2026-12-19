@@ -1,0 +1,81 @@
+# Soufiane Hamdach — Full Portfolio & Technical Profile
+
+- **Full Name**: Soufiane Hamdach (also known as Hamdach Soufiane)
+- **Role**: Full Stack Developer & Mobile Engineer
+- **Location**: Morocco (available for remote global roles and freelance projects)
+- **Canonical Website**: https://soufianehamdach.me
+- **GitHub**: https://github.com/soufianehamdach28
+- **LinkedIn**: https://www.linkedin.com/in/soufianehamdach/
+- **Languages**: Arabic (Native), French (Intermediate), English (Intermediate)
+
+## Summary
+Soufiane Hamdach is a Full Stack Developer and Mobile Engineer focused on shipping scalable, maintainable web and mobile software. His work combines modern React/Next.js and React Native interfaces with resilient NestJS, Laravel, PostgreSQL, Redis, and Docker backends — with particular depth in real-time WebSocket architectures, end-to-end encryption (Web Crypto API), and AI/MCP agent tooling.
+
+## Technical Skills
+- **Frontend & Mobile**: TypeScript, JavaScript (ES6+), React, Next.js (App Router), React Native (CLI & Expo), Tailwind CSS, HTML5, CSS3, Responsive & Accessible UI
+- **Backend & Real-Time**: NestJS, Node.js, Express.js, PHP, Laravel, REST APIs, Socket.IO, WebSockets, BullMQ
+- **Databases & Storage**: PostgreSQL (`pg_trgm`), Prisma ORM, MySQL, MongoDB, Redis, S3-compatible object storage
+- **AI & Developer Tooling**: Model Context Protocol (MCP) servers, LLM orchestration pipelines, grounded Q&A with citations
+- **DevOps & Architecture**: Docker, Docker Compose, Nginx, Git, GitHub Actions CI/CD, AWS EC2, Agile/Scrum, Clean Code, SOLID, UML, Merise
+
+## Projects
+
+### 1. Sayplaza (`social-network`)
+- **Case Study**: https://soufianehamdach.me/projects/social-network
+- **Live URL**: https://sayplaza.tech
+- **Repository**: https://github.com/soufianehamdach28/social-network
+- **Stack**: Next.js 16, NestJS 11, Socket.IO, Web Crypto E2EE, PostgreSQL 15 (`pg_trgm`), Prisma, Redis, BullMQ, Docker, AWS EC2
+- **Highlights**: 28-table relational schema, browser-native 1-on-1 E2EE (`ECDH P-256`, `HKDF`, `AES-256-GCM`) with encrypted media and PIN key backup, typo-tolerant trigram unified search, communities & events, and VAPID Web Push notifications.
+
+### 2. SmartStudy-AI
+- **Case Study**: https://soufianehamdach.me/projects/smartstudy-ai
+- **Repository**: https://github.com/soufianehamdach28/SmartStudy-AI
+- **Stack**: React Native CLI, TypeScript, NestJS, PostgreSQL, Prisma, BullMQ, Redis, S3-compatible storage, multi-provider LLM client
+- **Highlights**: Mobile AI study companion that ingests PDF/TXT courses and asynchronously generates summaries, flashcards, adaptive quizzes, and grounded Q&A with citations.
+
+### 3. Shopify Product MCP
+- **Case Study**: https://soufianehamdach.me/projects/shopify-product-mcp
+- **Repository**: https://github.com/soufianehamdach28/shopify-product-mcp
+- **Stack**: TypeScript, Model Context Protocol (MCP), Streamable HTTP & stdio transports, Shopify public JSON endpoints
+- **Highlights**: MCP server + web UI allowing Claude, Cursor, and autonomous AI agents to browse, search, compare, and filter public Shopify store catalogs with 60-second caching and SSRF protections.
+
+### 4. Mutqan — مُتقَن
+- **Case Study**: https://soufianehamdach.me/projects/mutqan
+- **Repository**: https://github.com/soufianehamdach28/Mutqan
+- **Stack**: React Native CLI, TypeScript, Android & iOS
+- **Highlights**: Mobile marketplace connecting clients across Morocco with verified trade professionals via geolocation discovery, quote requests with photo uploads, and real-time in-app chat.
+
+### 5. GreenScape
+- **Case Study**: https://soufianehamdach.me/projects/greenscape
+- **Live URL**: https://greenscape-beige.vercel.app/
+- **Repository**: https://github.com/soufianehamdach28/GreenScape
+- **Stack**: Next.js (App Router), TypeScript, Tailwind CSS, Motion
+- **Highlights**: Responsive landscaping portfolio and service platform featuring smooth scroll animations, dynamic project galleries, and SEO-optimized static generation.
+
+### 6. WordWeaver
+- **Case Study**: https://soufianehamdach.me/projects/wordweaver
+- **Live URL**: https://wordweaver-chi.vercel.app/
+- **Repository**: https://github.com/soufianehamdach28/WordWeaver
+- **Stack**: React 18, JavaScript, Web Speech API, Bootstrap 5
+- **Highlights**: Client-side text analyzer and manipulation utility with instant case conversions, link/number extraction, text-to-speech playback, reading metrics, and dark mode.
+
+### 7. 5link
+- **Case Study**: https://soufianehamdach.me/projects/5link
+- **Repository**: https://github.com/soufianehamdach28/5link
+- **Stack**: Express.js, React, Node.js, REST API, JavaScript
+- **Highlights**: Full-stack bio-link and link aggregation hub designed for fast mobile social traffic.
+
+## Experience & Education
+- **Web Support Specialist** — Web Services Support · Morocco (Dec 2025 – Mar 2026): Technical diagnostics, incident resolution, and collaboration with engineering teams.
+- **Mobile Application Developer** — Client Project (NDA) (Oct 2024 – Feb 2025): Cross-platform React Native app with camera barcode scanning, secure REST API sync, and database optimization.
+- **Back-End Developer Intern** — Rakops Solution (Aug 2024 – May 2025): Laravel, Jetstream, MySQL, and UML modeling for a geolocation-based healthcare directory.
+- **Software Developer Intern** — Yulia Group (Apr 2023 – Jul 2023): Scrum & Kanban project management application modeled with Merise (MCD/MLD) and MySQL.
+- **Education**: Specialized Technician in Digital Development (Full Stack Web), Institut Spécialisé de Technologie Appliquée (ISTA) · OFPPT, Morocco (2021 – 2024).
+
+## Engineering Blog (https://soufianehamdach.me/blog)
+- **Building End-to-End Encrypted Chat with Web Crypto API in Next.js & NestJS** (https://soufianehamdach.me/blog/e2ee-chat-web-crypto-nextjs-nestjs): ECDH P-256, HKDF, AES-256-GCM, encrypted media attachments, and 6-digit PIN backup with server-side envelope encryption.
+- **Building a Shopify Product Catalog MCP Server for Claude & AI Agents** (https://soufianehamdach.me/blog/shopify-product-catalog-mcp-server): Designing 6 targeted MCP tools over Streamable HTTP & stdio with SSRF protection and 60s caching.
+- **Async AI Study Pipelines in React Native with NestJS, BullMQ, and Redis** (https://soufianehamdach.me/blog/async-ai-pipelines-react-native-nestjs-bullmq): Offloading PDF parsing, summarization, flashcards, and cited Q&A to background workers.
+
+## Contact
+To contact Soufiane Hamdach or download his English / French CV, visit https://soufianehamdach.me/#CONTACT or connect on LinkedIn (https://www.linkedin.com/in/soufianehamdach/).

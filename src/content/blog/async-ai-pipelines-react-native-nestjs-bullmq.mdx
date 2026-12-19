@@ -1,0 +1,20 @@
+## The Problem with Synchronous LLM Calls on Mobile
+
+In **SmartStudy-AI**, students upload full lecture PDFs or course notes from their phone and expect summaries, flashcards, quizzes, and cited Q&A. Running document parsing and multiple LLM calls inside a synchronous HTTP request quickly hits mobile timeouts, poor UX on flaky connections, and duplicate charges when users retry.
+
+## Decoupling Ingestion with BullMQ & Redis
+
+To keep the **React Native** client fast and predictable, I split the workflow into two clean phases powered by **NestJS**, **BullMQ**, and **Redis**:
+
+1. **Fast Upload & Persistence**: The mobile app uploads the source PDF/TXT to S3-compatible object storage, records metadata in **PostgreSQL (Prisma ORM)**, and enqueues a background job — returning immediately to the user.
+2. **Asynchronous Worker Processing**: Background workers extract text, chunk the document with page/section offsets, and invoke an internal `LlmClient` abstraction to generate structured summaries, flashcard decks, and quiz questions validated with shared **Zod** schemas.
+
+## Grounded Q&A with Verifiable Citations
+
+Generic chatbots frequently hallucinate facts that aren't in a student's course material. By storing chunk references alongside extracted passages, SmartStudy-AI instructs the LLM to answer strictly from the retrieved course context and attach source citations back to the uploaded document.
+
+## Shared Contracts Across Mobile and API
+
+Using a monorepo layout (`apps/mobile`, `apps/api`, `packages/shared`) with TypeScript and Zod ensures request payloads, job status states, and quiz schemas stay in sync between React Native and NestJS with zero manual duplication.
+
+See the full architecture on the [SmartStudy-AI project page](/projects/smartstudy-ai).

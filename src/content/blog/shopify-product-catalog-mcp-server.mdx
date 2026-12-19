@@ -1,0 +1,22 @@
+## Why Build an MCP Server for Shopify Catalogs
+
+The **Model Context Protocol (MCP)** lets AI assistants like Claude and Cursor call structured tools instead of scraping fragile HTML pages. Many Shopify storefronts expose public JSON catalog endpoints (`/products.json`, `/collections.json`, and `/collections/{handle}/products.json`), making them a great fit for a clean, read-only MCP toolset.
+
+## Designing Focused Tools for AI Agents
+
+Rather than dumping raw 5,000-product JSON blobs into an LLM context window, **Shopify Product MCP** exposes six targeted tools:
+
+- `get_store_overview` — returns catalog counts, vendors, product types, and price ranges so an agent can orient itself quickly.
+- `list_collections` & `list_collection_products` — browses public collections with product counts.
+- `search_products` — supports keyword queries, price bounds (`min_price`, `max_price`), stock filtering (`in_stock_only`), vendor/type filters, and sorting (`price_asc`, `price_desc`, `relevance`).
+- `get_product` & `compare_products` — fetches detailed variants or compares 2–5 products side by side.
+
+## Security & Performance Guardrails
+
+Accepting an arbitrary store domain from a user or AI client requires strict defensive boundaries:
+
+- **SSRF Protection**: Every store hostname is validated to allow only public HTTPS domains — localhost, private IP ranges, and reserved suffixes (`.internal`, `.local`) are rejected before any outbound request fires, including across HTTP redirects.
+- **In-Memory TTL Cache & Request Deduplication**: Paginated catalog fetches are cached for 60 seconds with an in-flight request map so concurrent queries don't hammer the target store.
+- **Dual Transports**: Supports both **Streamable HTTP** (`/mcp`) for remote clients and **stdio** for local desktop MCP integrations, plus a browser UI for human exploration.
+
+Explore the full architecture on the [Shopify Product MCP project page](/projects/shopify-product-mcp).

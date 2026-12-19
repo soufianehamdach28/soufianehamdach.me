@@ -144,7 +144,6 @@ export default function RootLayout({
                 jobTitle: "Full Stack Developer & Mobile Engineer",
                 address: {
                   "@type": "PostalAddress",
-                  addressLocality: "Taza",
                   addressCountry: "Morocco",
                 },
                 description:
@@ -160,21 +159,37 @@ export default function RootLayout({
                   "Laravel",
                   "PostgreSQL",
                   "MySQL",
+                  "Redis",
+                  "BullMQ",
                   "Docker",
+                  "Socket.IO",
                   "WebSockets",
                   "REST APIs",
                   "Tailwind CSS",
                   "Prisma ORM",
+                  "Model Context Protocol (MCP)",
+                  "AI & LLM Integrations",
+                  "End-to-End Encryption (Web Crypto API)",
                 ],
                 alumniOf: {
                   "@type": "EducationalOrganization",
-                  name: "Institut Spécialisé de Technologie Appliquée (ISTA) Taza",
+                  name: "Institut Spécialisé de Technologie Appliquée (ISTA) · OFPPT",
                   url: "https://soufianehamdach.me",
                 },
                 sameAs: [
                   "https://github.com/soufianehamdach28",
                   "https://www.linkedin.com/in/soufianehamdach/",
                 ],
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "ProfilePage",
+                "@id": "https://soufianehamdach.me/#profilepage",
+                url: "https://soufianehamdach.me",
+                name: "Soufiane Hamdach — Full Stack Developer & Mobile Engineer",
+                mainEntity: {
+                  "@id": "https://soufianehamdach.me/#person",
+                },
               },
               {
                 "@context": "https://schema.org",

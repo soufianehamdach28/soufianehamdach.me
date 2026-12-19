@@ -1,0 +1,33 @@
+## Why Browser-Native E2EE Matters
+
+When building **Sayplaza** ([sayplaza.tech](https://sayplaza.tech)), I wanted 1-on-1 direct messages and media attachments to remain private even from the application server. Rather than pulling in heavy third-party cryptography bundles, modern browsers already ship the **Web Crypto API** (`window.crypto.subtle`), which runs native C/C++ crypto primitives off the main JS bottleneck.
+
+## Key Exchange with ECDH P-256 & HKDF
+
+Each user generates an asymmetric **ECDH P-256** key pair in the browser on initial setup:
+
+- The **public key** is uploaded to the NestJS backend and stored in PostgreSQL so peers can fetch it when starting a conversation.
+- The **private key** never leaves the client in plaintext.
+- When two users open a direct thread, each browser derives the same shared secret via `deriveBits` (`ECDH`) and passes it through **HKDF-SHA256** to produce a symmetric **AES-256-GCM** conversation key.
+
+## Encrypting Messages & Media Attachments
+
+Every text message and uploaded file is encrypted client-side with a fresh 96-bit random IV before touching Socket.IO or S3:
+
+- **Authenticated Encryption**: `AES-256-GCM` guarantees both confidentiality and integrity — any tampering with ciphertext fails decryption immediately.
+- **Safety Numbers**: Fingerprinting both public keys lets users verify there is no man-in-the-middle substitution.
+- **Disappearing Messages**: Expiration metadata is enforced alongside Socket.IO delivery and database cleanup jobs.
+
+## Solving Multi-Device Access with Encrypted PIN Backup
+
+A classic E2EE UX trap is losing message history when switching devices. To solve this without exposing raw private keys to the server, users can protect an encrypted copy of their private key with a **6-digit PIN**:
+
+1. The browser derives a wrapping key from the PIN and encrypts the private key locally.
+2. The NestJS backend applies **server-side envelope encryption** and strict attempt rate limiting before persisting the wrapped blob.
+3. On a new device, entering the PIN unlocks the key locally so past messages decrypt seamlessly.
+
+## Real-Time Delivery with Socket.IO & Redis
+
+Once encrypted, ciphertext payloads flow through **NestJS 11** WebSocket gateways with per-event rate limiting, Redis-backed presence/typing indicators, and BullMQ jobs for VAPID Web Push notifications — keeping message delivery fast while the server stays blind to message contents.
+
+Read the full project breakdown on the [Sayplaza case study](/projects/social-network).

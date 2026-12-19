@@ -129,8 +129,55 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
+  const projectUrl = `https://soufianehamdach.me/projects/${project.slug}`;
+  const isGitHubUrl = project.url?.includes("github.com");
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": isGitHubUrl ? "SoftwareSourceCode" : "SoftwareApplication",
+      name: project.title,
+      description: project.longDescription || project.description,
+      url: project.url || projectUrl,
+      ...(isGitHubUrl && project.url ? { codeRepository: project.url } : {}),
+      image: `https://soufianehamdach.me${project.image}`,
+      keywords: project.tags.join(", "),
+      author: {
+        "@id": "https://soufianehamdach.me/#person",
+      },
+      mainEntityOfPage: projectUrl,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://soufianehamdach.me",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Projects",
+          item: "https://soufianehamdach.me/projects",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: project.title,
+          item: projectUrl,
+        },
+      ],
+    },
+  ];
+
   return (
     <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="mx-auto max-w-3xl py-16 sm:py-32">
         {/* Back link */}
         <Reveal delay={0}>

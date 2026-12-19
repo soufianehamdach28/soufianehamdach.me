@@ -91,7 +91,7 @@ export default function HeroSection() {
       </Reveal>
       <Reveal delay={0.3}>
         <p className="text-lg text-muted mb-8">
-          I build high-performance web and mobile applications with modern architectures.
+          I build high-performance full-stack web applications, cross-platform mobile apps, and AI tools from Morocco.
           I care deeply about the details —{" "}
           <span
             className="italic font-exposure text-foreground"
@@ -104,12 +104,12 @@ export default function HeroSection() {
             className="italic font-exposure text-foreground"
             style={{ fontFamily: "Exposure-30" }}
           >
-            robust
+            scalable
           </span>{" "}
-          performance, and clean maintainable code.
+          architecture, and clean maintainable code.
           <br />
           <br />
-          My core stack centers on Next.js and React Native on the frontend, with NestJS, Laravel, Node.js, and PostgreSQL powering scalable backends.
+          My core stack centers on TypeScript, Next.js, and React Native on the frontend, with NestJS, Laravel, Node.js, PostgreSQL, and Docker powering real-time and MCP-ready backends.
         </p>
       </Reveal>
     </div>
