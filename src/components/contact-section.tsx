@@ -1,24 +1,30 @@
 "use client";
 
 import ResumeDropdown from "@/components/resume-dropdown";
+import { useTurnstile } from "@/components/turnstile-provider";
 import {
   GitHubIcon,
   LinkedInIcon,
   MailIcon,
 } from "@/components/ui/svg-icons";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Loader2, RefreshCw, ShieldCheck } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
 
-const EMAIL = "soufiane.hamdach28@gmail.com";
+const EMAIL_USER = "soufiane.hamdach28";
+const EMAIL_DOMAIN = "gmail.com";
 
 export default function ContactSection() {
+  const { isVerified, status, retry } = useTurnstile();
   const [copied, setCopied] = useState(false);
   const [isMailHovered, setIsMailHovered] = useState(false);
 
+  const email = isVerified ? `${EMAIL_USER}@${EMAIL_DOMAIN}` : "";
+
   const handleCopyEmail = async () => {
+    if (!email) return;
     try {
-      await navigator.clipboard.writeText(EMAIL);
+      await navigator.clipboard.writeText(email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -43,46 +49,65 @@ export default function ContactSection() {
       </p>
 
       <div className="flex flex-wrap items-center gap-3 mb-12">
-        <a
-          href={`mailto:${EMAIL}`}
-          onMouseEnter={() => setIsMailHovered(true)}
-          onMouseLeave={() => setIsMailHovered(false)}
-          className="group inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background hover:opacity-90 active:scale-[0.97] transition-all duration-150"
-        >
-          <MailIcon size={16} />
-          <span>Say Hello</span>
-          <motion.span
-            className="inline-flex items-center"
-            animate={{
-              x: isMailHovered ? 2 : 0,
-              y: isMailHovered ? -2 : 0,
-            }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
+        {isVerified ? (
+          <>
+            <a
+              href={`mailto:${email}`}
+              onMouseEnter={() => setIsMailHovered(true)}
+              onMouseLeave={() => setIsMailHovered(false)}
+              className="group inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background hover:opacity-90 active:scale-[0.97] transition-all duration-150"
+            >
+              <MailIcon size={16} />
+              <span>Say Hello</span>
+              <motion.span
+                className="inline-flex items-center"
+                animate={{
+                  x: isMailHovered ? 2 : 0,
+                  y: isMailHovered ? -2 : 0,
+                }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+              >
+                <ArrowUpRight className="h-4 w-4" />
+              </motion.span>
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label="Copy email address"
+              className="inline-flex items-center gap-2 rounded-lg border border-foreground/10 bg-foreground/5 px-3.5 py-2 text-sm text-muted hover:text-foreground hover:bg-foreground/10 hover:border-foreground/20 active:scale-[0.97] transition-all duration-150 cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-primary" />
+                  <span className="text-foreground">Copied!</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>{email}</span>
+                </>
+              )}
+            </button>
+
+            <ResumeDropdown placement="top" label="Resume / CV" />
+          </>
+        ) : status === "error" ? (
+          <button
+            type="button"
+            onClick={retry}
+            className="inline-flex items-center gap-2 rounded-lg border border-foreground/15 bg-foreground/5 px-4 py-2 text-sm text-foreground hover:bg-foreground/10 active:scale-[0.97] transition-all duration-150 cursor-pointer"
           >
-            <ArrowUpRight className="h-4 w-4" />
-          </motion.span>
-        </a>
-
-        <button
-          type="button"
-          onClick={handleCopyEmail}
-          aria-label="Copy email address"
-          className="inline-flex items-center gap-2 rounded-lg border border-foreground/10 bg-foreground/5 px-3.5 py-2 text-sm text-muted hover:text-foreground hover:bg-foreground/10 hover:border-foreground/20 active:scale-[0.97] transition-all duration-150 cursor-pointer"
-        >
-          {copied ? (
-            <>
-              <Check className="h-3.5 w-3.5 text-primary" />
-              <span className="text-foreground">Copied!</span>
-            </>
-          ) : (
-            <>
-              <Copy className="h-3.5 w-3.5" />
-              <span>{EMAIL}</span>
-            </>
-          )}
-        </button>
-
-        <ResumeDropdown placement="top" label="Resume / CV" />
+            <RefreshCw className="h-4 w-4" />
+            <span>Verify to unlock contact &amp; CV</span>
+          </button>
+        ) : (
+          <div className="inline-flex items-center gap-2.5 rounded-lg border border-foreground/10 bg-foreground/5 px-4 py-2 text-sm text-muted">
+            <Loader2 className="h-4 w-4 animate-spin text-foreground/70" />
+            <span>Verifying human visitor to unlock contact &amp; CV…</span>
+            <ShieldCheck className="h-4 w-4 text-muted/70" />
+          </div>
+        )}
       </div>
 
       <footer className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-foreground/10 pt-6 text-sm text-muted">

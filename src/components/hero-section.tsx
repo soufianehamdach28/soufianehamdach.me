@@ -53,10 +53,10 @@ export default function HeroSection() {
             <GitHubIcon className="text-muted hover:text-foreground transition-colors duration-200" />
           </a>
 
-          {/* Email Contact */}
+          {/* Email Contact (scrolls to Turnstile-protected contact section) */}
           <a
-            href="mailto:soufiane.hamdach28@gmail.com"
-            aria-label="Email"
+            href="#CONTACT"
+            aria-label="Contact"
             className="hover:scale-105 active:scale-[0.96] transition-transform duration-[160ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
           >
             <MailIcon className="text-muted hover:text-foreground transition-colors duration-200" />

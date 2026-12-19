@@ -1,9 +1,9 @@
 import MaintenancePage from "@/components/maintenance-page";
 import { ThemeProvider } from "@/components/theme-provider";
+import { TurnstileProvider } from "@/components/turnstile-provider";
 import SnowfallWrapper from "@/components/ui/snowfall-wrapper";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Script from "next/script";
 import "./exposure-fonts.css";
 import "./globals.css";
 
@@ -128,27 +128,6 @@ export default function RootLayout({
         />
       </head>
       <body className={`${satoshi.variable} ${exposure.variable}`}>
-        {/* Google Tag Manager */}
-        <Script
-          strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-P2GVBXWJ"
-        />
-        <Script id="google-tag-manager" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-          `}
-        </Script>
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-P2GVBXWJ"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
-
         {/* Comprehensive Schema.org JSON-LD for SEO & AEO (Answer Engine Optimization) */}
         <script
           type="application/ld+json"
@@ -163,8 +142,6 @@ export default function RootLayout({
                 image: "https://soufianehamdach.me/avatar.jpg",
                 url: "https://soufianehamdach.me",
                 jobTitle: "Full Stack Developer & Mobile Engineer",
-                email: "mailto:soufiane.hamdach28@gmail.com",
-                telephone: "+212633900518",
                 address: {
                   "@type": "PostalAddress",
                   addressLocality: "Taza",
@@ -220,8 +197,10 @@ export default function RootLayout({
           defaultTheme="system"
           enableSystem
         >
-          <SnowfallWrapper />
-          {isMaintenanceActive ? <MaintenancePage /> : children}
+          <TurnstileProvider>
+            <SnowfallWrapper />
+            {isMaintenanceActive ? <MaintenancePage /> : children}
+          </TurnstileProvider>
         </ThemeProvider>
       </body>
     </html>
