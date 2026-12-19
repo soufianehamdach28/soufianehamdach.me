@@ -44,3 +44,6 @@ next-env.d.ts
 # roadmap
 CLAUDE.md
 AGENTS.md
+
+# local SEO/AEO audit reports
+.aeo-reports/

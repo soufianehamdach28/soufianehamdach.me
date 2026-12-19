@@ -23,7 +23,7 @@ export async function generateMetadata({
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
   return {
-    title: project.title,
+    title: project.seoTitle ?? project.title,
     description: project.description,
     alternates: {
       canonical: `/projects/${project.slug}`,
@@ -202,7 +202,7 @@ export default async function ProjectDetailPage({
                 />
               </svg>
               </div>
-              <h1 className="text-foreground font-bold text-xl">Back</h1>
+              <span className="text-foreground font-bold text-xl">Back</span>
 
           </Link>
         </Reveal>

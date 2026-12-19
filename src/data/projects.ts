@@ -1,5 +1,6 @@
 export interface Project {
   title: string;
+  seoTitle?: string;
   slug: string;
   description: string;
   longDescription?: string;
@@ -14,7 +15,7 @@ export const projects: Project[] = [
   {
     title: "SmartStudy-AI",
     slug: "smartstudy-ai",
-    description: "AI mobile learning assistant with summaries, quizzes & citations",
+    description: "AI mobile learning assistant generating summaries, flashcards, quizzes & citations",
     longDescription:
       "A mobile learning assistant application. Import courses in PDF or TXT format and let AI summarize content, generate flashcards, create adaptive quizzes, and answer questions with citations.",
     image: "/images/smartstudy-ai.png",
@@ -38,7 +39,7 @@ export const projects: Project[] = [
   {
     title: "Shopify Product MCP",
     slug: "shopify-product-mcp",
-    description: "MCP server & web application for public Shopify product catalogs",
+    description: "Model Context Protocol (MCP) server & web app for public Shopify product catalogs",
     longDescription:
       "Model Context Protocol (MCP) server and browser UI for searching public Shopify product catalogs. Allows browsing any store, filtering collections, and connecting Claude or AI agent workflows directly.",
     image: "/images/shopify-product-mcp.png",
@@ -50,7 +51,7 @@ export const projects: Project[] = [
   {
     title: "Mutqan — مُتقَن",
     slug: "mutqan",
-    description: "Mobile marketplace connecting clients with verified pros in Morocco",
+    description: "React Native mobile marketplace connecting clients with verified service pros in Morocco",
     longDescription:
       "A premium mobile marketplace connecting individuals with certified service professionals across Morocco. Features real-time chat, quote requests, portfolio showcases, and geolocation-based discovery.",
     image: "/images/mutqan.png",
@@ -85,6 +86,7 @@ export const projects: Project[] = [
   },
   {
     title: "5link",
+    seoTitle: "5link — Link Aggregation & Bio-Link App",
     slug: "5link",
     description: "Full-stack link aggregation & bio-link platform with Express & React",
     longDescription:

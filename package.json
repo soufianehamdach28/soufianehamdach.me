@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "seo:audit": "bun scripts/aeo-audit.mjs",
     "deploy": "next build && cd out && git init && git checkout -B gh-pages && git add -A && git commit -m 'deploy' && git remote add origin https://github.com/soufianehamdach28/soufianehamdach.me.git && git push origin gh-pages --force && rm -rf .git && cd .."
   },
   "dependencies": {

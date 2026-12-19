@@ -23,7 +23,7 @@ export async function generateMetadata({
   if (!post) return {};
 
   return {
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.description,
     alternates: {
       canonical: `/blog/${post.slug}`,
