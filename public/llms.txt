@@ -27,13 +27,16 @@ Soufiane Hamdach (Hamdach Soufiane) builds production full-stack web application
 - [WordWeaver](https://soufianehamdach.me/projects/wordweaver): Interactive text analyzer & Speech Synthesis tool (React, JavaScript). Live at https://wordweaver-chi.vercel.app/.
 - [5link](https://soufianehamdach.me/projects/5link): Full-stack bio-link & link aggregation platform (Express.js, React, Node.js).
 
-## Engineering Blog
+## Engineering Blog & Original Reference Guides
 - [Blog Index](https://soufianehamdach.me/blog)
+- [RSS Feed](https://soufianehamdach.me/rss.xml)
+- [MCP Server Transport Architecture: stdio vs. Streamable HTTP in TypeScript](https://soufianehamdach.me/blog/mcp-transport-architecture-stdio-vs-streamable-http)
 - [Building End-to-End Encrypted Chat with Web Crypto API in Next.js & NestJS](https://soufianehamdach.me/blog/e2ee-chat-web-crypto-nextjs-nestjs)
 - [Building a Shopify Product Catalog MCP Server for Claude & AI Agents](https://soufianehamdach.me/blog/shopify-product-catalog-mcp-server)
 - [Async AI Study Pipelines in React Native with NestJS, BullMQ, and Redis](https://soufianehamdach.me/blog/async-ai-pipelines-react-native-nestjs-bullmq)
 
-## Full Documentation
+## FAQ & Full Documentation
+- [Frequently Asked Questions (FAQ)](https://soufianehamdach.me/faq)
 - [Complete Portfolio Context](https://soufianehamdach.me/llms-full.txt)
 - [All Projects](https://soufianehamdach.me/projects)
 - [Sitemap](https://soufianehamdach.me/sitemap.xml)

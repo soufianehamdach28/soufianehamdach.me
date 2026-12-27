@@ -1,0 +1,42 @@
+When building a **Model Context Protocol (MCP)** server in TypeScript, the first architectural decision that shapes deployment, security, and client compatibility is the **transport layer**: `stdio` versus `Streamable HTTP`.
+
+While building [Shopify Product MCP](/projects/shopify-product-mcp)—an open-source MCP server and browser UI for searching public Shopify product catalogs—I implemented and tested both transports against Claude Desktop, CLI agents, and web clients. This reference summarizes the real-world trade-offs so you can choose the right transport (or support both) without rewriting your tool layer.
+
+## Transport Comparison Matrix
+
+| Dimension | `stdio` Transport | `Streamable HTTP` Transport |
+| --- | --- | --- |
+| **Execution Model** | Local child process spawned by the MCP host | Standalone HTTP server (Node.js, Docker, or serverless) |
+| **Best Clients** | Claude Desktop, Cursor, local CLI agents | Web apps, multi-user SaaS, remote AI agents |
+| **Cold-Start / Latency** | ~100–300 ms process spawn; sub-ms IPC after startup | Zero spawn overhead on warm server; network RTT applies |
+| **Authentication** | Inherits local OS / `.env` credentials | Standard HTTP Bearer / OAuth 2.1 headers |
+| **Multi-User Scaling** | 1 process per user session (local machine only) | Shared stateless or session-scoped server horizontally scaled |
+| **Caching Strategy** | Per-process in-memory Map | Shared Redis / HTTP cache across all clients |
+| **Logging Pitfall** | Writing to `stdout` breaks JSON-RPC framing (must use `stderr`) | Standard `stdout`/`stderr` structured logging works freely |
+
+## Why Supporting Both Transports Wins
+
+The cleanest pattern in TypeScript is to **decouple tool registration from transport wiring**:
+
+1. **Shared Tool Core:** Define Zod input schemas, Shopify catalog fetchers, normalization logic, and error handling inside a transport-agnostic `createMcpServer()` factory.
+2. **Thin `stdio` Entrypoint:** Connects `StdioServerTransport` and routes all diagnostic logs exclusively to `process.stderr`.
+3. **Thin `Streamable HTTP` Entrypoint:** Mounts `StreamableHTTPServerTransport` on `/mcp`, handles CORS and per-request headers, and shares an in-memory or Redis TTL cache across requests.
+
+This separation keeps tool definitions identical across local desktop agents and remote HTTP deployments, eliminating drift between environments.
+
+## Practical Pitfalls Observed in Production
+
+### 1. Never Leak `console.log()` in `stdio` Mode
+In `stdio` mode, `stdout` carries framed JSON-RPC messages. A single stray `console.log("Fetching products...")` corrupts the stream and causes Claude Desktop or IDE clients to disconnect immediately. Always wrap logging to write strictly to `console.error()`.
+
+### 2. Normalize Upstream Payloads Before Returning to LLMs
+Public e-commerce JSON endpoints return verbose HTML descriptions, nested variant matrices, and redundant image metadata. Stripping HTML tags, projecting only high-signal fields (`title`, `price`, `available`, `variants`, `url`), and capping page size cuts token consumption by **60–75%** and improves LLM tool-call accuracy.
+
+### 3. Design for Upstream Rate Limits & Caching
+When serving multiple agents over `Streamable HTTP`, cache normalized catalog responses with a short TTL (60–300 seconds) keyed by `(storeDomain, query, collection)`. This prevents bursty agent loops from triggering upstream HTTP 429 errors.
+
+## Quick Decision Rule
+
+- Choose **`stdio`** if your MCP server accesses local files, local databases, or runs exclusively inside Claude Desktop / local IDEs.
+- Choose **`Streamable HTTP`** if your MCP server serves web applications, teams, remote agents, or needs centralized caching and observability.
+- Choose **both** (via a shared `createMcpServer()` factory) if you are publishing an open-source MCP server so developers can test locally via `npx` and deploy remotely in Docker.

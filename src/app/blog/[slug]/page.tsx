@@ -1,5 +1,6 @@
 import { Reveal } from "@/components/ui/reveal";
 import { blogPosts } from "@/data/blog";
+import { projects } from "@/data/projects";
 import fs from "fs";
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -129,6 +130,20 @@ const mdxComponents = {
       {...props}
     />
   ),
+  table: (props: React.ComponentProps<"table">) => (
+    <div className="my-6 overflow-x-auto rounded-lg border border-foreground/10">
+      <table className="w-full text-left text-sm border-collapse" {...props} />
+    </div>
+  ),
+  thead: (props: React.ComponentProps<"thead">) => (
+    <thead className="bg-foreground/5 text-foreground" {...props} />
+  ),
+  th: (props: React.ComponentProps<"th">) => (
+    <th className="px-4 py-2.5 font-semibold border-b border-foreground/10" {...props} />
+  ),
+  td: (props: React.ComponentProps<"td">) => (
+    <td className="px-4 py-2.5 text-muted border-b border-foreground/5 align-top" {...props} />
+  ),
 };
 
 export default async function BlogPostPage({
@@ -159,6 +174,9 @@ export default async function BlogPostPage({
   }
 
   const postUrl = `https://soufianehamdach.me/blog/${post.slug}`;
+  const relatedProject = post.projectSlug
+    ? projects.find((p) => p.slug === post.projectSlug)
+    : undefined;
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -262,11 +280,50 @@ export default async function BlogPostPage({
           </div>
         </Reveal>
 
+        {post.keyTakeaways && post.keyTakeaways.length > 0 && (
+          <Reveal delay={0.22}>
+            <aside className="mb-10 rounded-xl border border-foreground/10 bg-foreground/[0.03] p-5">
+              <p className="text-xs font-semibold uppercase tracking-widest text-foreground mb-3">
+                Key Takeaways
+              </p>
+              <ul className="space-y-2 text-sm text-muted leading-relaxed list-disc ml-4">
+                {post.keyTakeaways.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </aside>
+          </Reveal>
+        )}
+
         <Reveal delay={0.25}>
           <div className="mdx-content">
             <MDXRemote source={mdxSource} components={mdxComponents} />
           </div>
         </Reveal>
+
+        {relatedProject && (
+          <Reveal delay={0.3}>
+            <div className="mt-14 pt-8 border-t border-foreground/10">
+              <p className="text-xs font-semibold uppercase tracking-widest text-muted mb-3">
+                Related Project
+              </p>
+              <Link
+                href={`/projects/${relatedProject.slug}`}
+                className="group block rounded-xl border border-foreground/10 bg-foreground/[0.02] p-5 hover:border-foreground/25 transition-colors"
+              >
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-base font-semibold text-foreground group-hover:underline underline-offset-4">
+                    {relatedProject.title}
+                  </span>
+                  <span className="text-xs text-muted">View case study →</span>
+                </div>
+                <p className="text-sm text-muted leading-relaxed">
+                  {relatedProject.description}
+                </p>
+              </Link>
+            </div>
+          </Reveal>
+        )}
       </article>
     </div>
   );

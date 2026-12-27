@@ -71,16 +71,25 @@ async function fetchText(url) {
   }
 }
 
+function decodeEntities(str) {
+  return str
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;|&apos;/g, "'");
+}
+
 function extractFirst(html, regex) {
   const match = html.match(regex);
-  return match ? match[1].replace(/\s+/g, " ").trim() : "";
+  return match ? decodeEntities(match[1].replace(/\s+/g, " ").trim()) : "";
 }
 
 function extractAll(html, regex) {
   const results = [];
   let m;
   while ((m = regex.exec(html)) !== null) {
-    results.push(m[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+    results.push(decodeEntities(m[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()));
   }
   return results;
 }
@@ -251,10 +260,11 @@ async function main() {
 
   console.log(`\n🔍 Auditing ${args.url} ...\n`);
 
-  // 1. Core AEO/SEO discovery files
-  const [robotsRes, sitemapRes, llmsRes, llmsFullRes] = await Promise.all([
+  // 1. Core AEO/SEO/GEO discovery files
+  const [robotsRes, sitemapRes, rssRes, llmsRes, llmsFullRes] = await Promise.all([
     fetchText(`${args.url}/robots.txt`),
     fetchText(`${args.url}/sitemap.xml`),
+    fetchText(`${args.url}/rss.xml`),
     fetchText(`${args.url}/llms.txt`),
     fetchText(`${args.url}/llms-full.txt`),
   ]);
@@ -262,6 +272,7 @@ async function main() {
   const discoveryChecks = [
     { name: "/robots.txt", res: robotsRes },
     { name: "/sitemap.xml", res: sitemapRes },
+    { name: "/rss.xml", res: rssRes },
     { name: "/llms.txt", res: llmsRes },
     { name: "/llms-full.txt", res: llmsFullRes },
   ].map(({ name, res }) => ({

@@ -7,7 +7,7 @@ import {
   LinkedInIcon,
   MailIcon,
 } from "@/components/ui/svg-icons";
-import { ArrowUpRight, BookOpen, Check, Copy, Loader2, RefreshCw, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, BookOpen, Check, Copy, HelpCircle, Loader2, RefreshCw, ShieldCheck } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
@@ -116,6 +116,14 @@ export default function ContactSection() {
           >
             <BookOpen className="h-4 w-4" />
             <span>Blog</span>
+          </Link>
+          <Link
+            href="/faq"
+            aria-label="FAQ"
+            className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors duration-200"
+          >
+            <HelpCircle className="h-4 w-4" />
+            <span>FAQ</span>
           </Link>
           <a
             href="https://www.linkedin.com/in/soufianehamdach/"

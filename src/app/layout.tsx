@@ -50,6 +50,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://soufianehamdach.me"),
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": "https://soufianehamdach.me/rss.xml",
+    },
   },
   title: {
     default: "Soufiane Hamdach — Full Stack Developer & Mobile Engineer",
@@ -116,9 +119,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Preconnect to Apple CDN used for music card album artwork */}
+        {/* Preconnect to Apple CDN (music card) & Cloudflare Turnstile */}
         <link rel="preconnect" href="https://is1-ssl.mzstatic.com" />
         <link rel="dns-prefetch" href="https://is1-ssl.mzstatic.com" />
+        <link rel="preconnect" href="https://challenges.cloudflare.com" />
         <link
           rel="preload"
           href="/fonts/exposure/ExposureTrial[-50].otf"
