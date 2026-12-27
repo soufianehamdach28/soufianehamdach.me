@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 /**
- * Local SEO & AEO Audit Script for soufianehamdach.me
+ * Local SEO, AEO & GEO Audit Script for soufianehamdach.me
  * Powered by free Google AI Studio (Gemini) API + deterministic technical checks.
  *
  * Usage:
- *   bun run seo:audit
+ *   bun run seo:audit                       (Technical SEO + Gemini SEO/AEO report)
+ *   bun run aeo:check                       (or: bun run seo:audit -- --aeo)
+ *   bun run geo:check                       (or: bun run seo:audit -- --geo)
+ *   bun run seo:audit -- --aeo --geo        (Run both AEO + live GEO citation check)
  *   bun run seo:audit -- --url=http://localhost:3000
  *   bun run seo:audit -- --no-ai
  *   bun run seo:audit -- --model=gemini-3.5-flash-lite
@@ -15,12 +18,33 @@ import path from "node:path";
 
 const DEFAULT_BASE_URL = "https://soufianehamdach.me";
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+const TARGET_DOMAIN = "soufianehamdach.me";
+const TARGET_GITHUB = "github.com/soufianehamdach28";
+
+const AI_BOTS = [
+  "OAI-SearchBot",
+  "GPTBot",
+  "ChatGPT-User",
+  "PerplexityBot",
+  "ClaudeBot",
+  "Google-Extended",
+];
+
+const GEO_QUERIES = [
+  "Who is Soufiane Hamdach?",
+  "Soufiane Hamdach full stack developer portfolio projects",
+  "Shopify product catalog MCP server TypeScript",
+  "MCP server stdio vs Streamable HTTP TypeScript comparison",
+  "Full-stack Next.js and NestJS developer in Morocco",
+];
 
 function parseArgs(argv) {
   const args = {
     url: DEFAULT_BASE_URL,
     model: DEFAULT_MODEL,
     noAi: false,
+    aeo: false,
+    geo: false,
   };
   for (const raw of argv) {
     if (raw.startsWith("--url=")) {
@@ -29,6 +53,10 @@ function parseArgs(argv) {
       args.model = raw.slice("--model=".length);
     } else if (raw === "--no-ai") {
       args.noAi = true;
+    } else if (raw === "--aeo") {
+      args.aeo = true;
+    } else if (raw === "--geo") {
+      args.geo = true;
     }
   }
   return args;
@@ -201,9 +229,247 @@ function auditHtmlPage(pagePath, res) {
     description,
     canonical,
     h1s,
+    jsonLd,
     jsonLdTypes: jsonLd.map((s) => (Array.isArray(s.type) ? s.type.join("+") : s.type)),
+    hasKeyTakeaways: /Key Takeaways/i.test(html),
+    hasTable: /<table\b/i.test(html),
     issues,
   };
+}
+
+function runAeoChecks(robotsTxt, llmsTxt, llmsFullTxt, pageResults) {
+  const checks = [];
+
+  // 1. AI crawler allowances in robots.txt
+  const missingBots = AI_BOTS.filter((bot) => !new RegExp(bot, "i").test(robotsTxt));
+  checks.push({
+    name: "AI crawlers in robots.txt",
+    ok: missingBots.length === 0,
+    detail:
+      missingBots.length === 0
+        ? `All ${AI_BOTS.length} major AI bots explicitly allowed`
+        : `Missing: ${missingBots.join(", ")}`,
+  });
+
+  // 2. llms.txt & llms-full.txt readiness
+  const llmsHasFaq = /\/faq/i.test(llmsTxt) && /\/faq/i.test(llmsFullTxt);
+  const llmsHasBlog = /\/blog/i.test(llmsTxt) && /\/blog/i.test(llmsFullTxt);
+  checks.push({
+    name: "llms.txt & llms-full.txt coverage",
+    ok: llmsTxt.length > 500 && llmsFullTxt.length > 1500 && llmsHasFaq && llmsHasBlog,
+    detail: `llms.txt (${llmsTxt.length} B), llms-full.txt (${llmsFullTxt.length} B), FAQ=${llmsHasFaq}, Blog=${llmsHasBlog}`,
+  });
+
+  // 3. FAQPage JSON-LD & answer length check (ideal 30-90 words for AI answer extraction)
+  const faqPage = pageResults.find((p) => p.path === "/faq");
+  const faqSchema = faqPage?.jsonLd?.find((s) => s.valid && s.type === "FAQPage")?.raw;
+  const faqEntities = Array.isArray(faqSchema?.mainEntity) ? faqSchema.mainEntity : [];
+  const wordCounts = faqEntities.map((q) =>
+    String(q?.acceptedAnswer?.text || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length,
+  );
+  const idealAnswers = wordCounts.filter((w) => w >= 25 && w <= 95).length;
+  checks.push({
+    name: "FAQPage schema & answer extractability",
+    ok: faqEntities.length >= 5 && idealAnswers === faqEntities.length,
+    detail:
+      faqEntities.length > 0
+        ? `${faqEntities.length} Q&As found, ${idealAnswers}/${faqEntities.length} in ideal 25–95 word answer range`
+        : "No FAQPage JSON-LD found on /faq",
+  });
+
+  // 4. BlogPosting schema + Key Takeaways coverage
+  const blogDetailPages = pageResults.filter((p) => p.path.startsWith("/blog/"));
+  const withSchema = blogDetailPages.filter((p) => p.jsonLdTypes.includes("BlogPosting")).length;
+  const withTakeaways = blogDetailPages.filter((p) => p.hasKeyTakeaways).length;
+  checks.push({
+    name: "BlogPosting schema & Key Takeaways",
+    ok:
+      blogDetailPages.length > 0 &&
+      withSchema === blogDetailPages.length &&
+      withTakeaways === blogDetailPages.length,
+    detail: `${withSchema}/${blogDetailPages.length} have BlogPosting JSON-LD, ${withTakeaways}/${blogDetailPages.length} have Key Takeaways`,
+  });
+
+  // 5. Entity Graph (@id anchoring on homepage)
+  const home = pageResults.find((p) => p.path === "/");
+  const hasPerson = home?.jsonLdTypes?.includes("Person");
+  const hasProfile = home?.jsonLdTypes?.includes("ProfilePage");
+  const hasWebsite = home?.jsonLdTypes?.includes("WebSite");
+  checks.push({
+    name: "Homepage Entity Graph (Person + ProfilePage + WebSite)",
+    ok: Boolean(hasPerson && hasProfile && hasWebsite),
+    detail: `Found: [${(home?.jsonLdTypes || []).join(", ")}]`,
+  });
+
+  return checks;
+}
+
+function runGeoReadinessChecks(rssXml, llmsTxt, llmsFullTxt, pageResults) {
+  const checks = [];
+  const blogDetailPages = pageResults.filter((p) => p.path.startsWith("/blog/"));
+
+  // 1. Original research / comparison tables
+  const withTables = blogDetailPages.filter((p) => p.hasTable).length;
+  checks.push({
+    name: "Original structured content (comparison tables)",
+    ok: withTables >= 1,
+    detail: `${withTables}/${blogDetailPages.length} blog articles include structured HTML comparison tables`,
+  });
+
+  // 2. Syndication feed (/rss.xml)
+  const rssItemCount = (rssXml.match(/<item>/gi) || []).length;
+  checks.push({
+    name: "RSS 2.0 syndication feed (/rss.xml)",
+    ok: rssItemCount >= blogDetailPages.length && rssItemCount > 0,
+    detail: `${rssItemCount} <item> entries in /rss.xml (matches ${blogDetailPages.length} blog posts)`,
+  });
+
+  // 3. Entity sameAs third-party authority links
+  const home = pageResults.find((p) => p.path === "/");
+  const personSchema = home?.jsonLd?.find((s) => s.valid && s.type === "Person")?.raw;
+  const sameAs = Array.isArray(personSchema?.sameAs) ? personSchema.sameAs : [];
+  checks.push({
+    name: "Third-party authority graph (Person.sameAs)",
+    ok: sameAs.length >= 2,
+    detail: sameAs.length ? `Linked profiles: ${sameAs.join(", ")}` : "Missing sameAs links",
+  });
+
+  // 4. Author attribution & Key Takeaways
+  const withTakeaways = blogDetailPages.filter((p) => p.hasKeyTakeaways).length;
+  checks.push({
+    name: "Citable Key Takeaways blocks on articles",
+    ok: blogDetailPages.length > 0 && withTakeaways === blogDetailPages.length,
+    detail: `${withTakeaways}/${blogDetailPages.length} articles include a structured Key Takeaways summary`,
+  });
+
+  // 5. AI-referenceable docs (llms.txt + llms-full.txt)
+  checks.push({
+    name: "AI-referenceable documentation (llms.txt & llms-full.txt)",
+    ok: llmsTxt.length > 500 && llmsFullTxt.length > 2000,
+    detail: `llms.txt (${llmsTxt.length} B) + llms-full.txt (${llmsFullTxt.length} B)`,
+  });
+
+  return checks;
+}
+
+async function runGeoLiveChecks(apiKey, model) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const results = [];
+  let groundingQuotaBlocked = false;
+
+  for (const query of GEO_QUERIES) {
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [
+            {
+              role: "user",
+              parts: [
+                {
+                  text: `Answer concisely using current web search results: ${query}`,
+                },
+              ],
+            },
+          ],
+          tools: [{ google_search: {} }],
+          generationConfig: {
+            temperature: 0.2,
+            maxOutputTokens: 500,
+          },
+        }),
+      });
+
+      if (!res.ok) {
+        const errText = await res.text();
+        if (res.status === 429) {
+          groundingQuotaBlocked = true;
+          break;
+        }
+        results.push({
+          query,
+          error: `HTTP ${res.status}: ${errText.slice(0, 160)}`,
+          mentioned: false,
+          citedDomain: false,
+          citedGitHub: false,
+          sources: [],
+          snippet: "",
+        });
+        continue;
+      }
+
+      const data = await res.json();
+      const candidate = data?.candidates?.[0];
+      const answer =
+        candidate?.content?.parts?.map((p) => p.text || "").join("")?.trim() || "";
+      const chunks = candidate?.groundingMetadata?.groundingChunks || [];
+      const sources = chunks
+        .map((c) => ({
+          title: c?.web?.title || "",
+          uri: c?.web?.uri || "",
+        }))
+        .filter((s) => s.title || s.uri);
+
+      const combined = `${answer} ${sources.map((s) => `${s.title} ${s.uri}`).join(" ")}`;
+      const mentioned = /soufiane\s+hamdach/i.test(combined);
+      const citedDomain = new RegExp(TARGET_DOMAIN.replace(".", "\\."), "i").test(combined);
+      const citedGitHub = new RegExp(TARGET_GITHUB.replace(/[./]/g, "\\$&"), "i").test(combined);
+
+      results.push({
+        query,
+        mentioned,
+        citedDomain,
+        citedGitHub,
+        sources: sources.slice(0, 5),
+        snippet: answer.replace(/\s+/g, " ").slice(0, 220),
+      });
+    } catch (err) {
+      results.push({
+        query,
+        error: String(err),
+        mentioned: false,
+        citedDomain: false,
+        citedGitHub: false,
+        sources: [],
+        snippet: "",
+      });
+    }
+  }
+
+  return { results, groundingQuotaBlocked };
+}
+
+async function runGeminiGeoAudit(apiKey, model, snapshot) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const prompt = `You are a Generative Engine Optimization (GEO) specialist auditing https://soufianehamdach.me (Soufiane Hamdach — Full Stack Developer & Mobile Engineer in Morocco).
+
+Snapshot of his site's GEO signals (llms.txt, RSS, blog articles, tables, schemas, FAQ):
+\`\`\`json
+${JSON.stringify(snapshot, null, 2)}
+\`\`\`
+
+Give a concise Markdown GEO report with:
+1. **GEO Authority & Citability Score (/100)** and a 2-sentence explanation.
+2. **Citation Strength by Topic** (rate 1–10 how strongly AI systems can accurately reference his site for: MCP/AI Agents, Web Crypto E2EE, NestJS/Next.js Full-Stack, React Native Mobile, Laravel).
+3. **Top 3 Off-Site & Content GEO Moves** to increase real third-party citations across ChatGPT, Perplexity, Claude, and Google AI Overviews.`;
+
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.3, maxOutputTokens: 1500 },
+    }),
+  });
+  if (!res.ok) {
+    throw new Error(`Gemini API HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  }
+  const data = await res.json();
+  return data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() || "";
 }
 
 async function runGeminiAudit(apiKey, model, snapshot) {
@@ -318,22 +584,38 @@ async function main() {
 
   console.log(`\nTechnical summary: ${pageResults.length} pages audited, ${totalIssues} warning(s).`);
 
-  // 3. Optional Gemini AI Studio AEO Audit
+  // 2b. Dedicated AEO checks (always shown when --aeo is passed, or in default mode)
+  const runAeo = args.aeo || !args.geo;
+  let aeoChecks = [];
+  if (runAeo) {
+    aeoChecks = runAeoChecks(robotsRes.text, llmsRes.text, llmsFullRes.text, pageResults);
+    const passedAeo = aeoChecks.filter((c) => c.ok).length;
+    console.log("\n── AEO Readiness Checks ──────────────────────────────────");
+    for (const c of aeoChecks) {
+      console.log(`${c.ok ? "✅" : "⚠️"} ${c.name}`);
+      console.log(`     ↳ ${c.detail}`);
+    }
+    console.log(`AEO summary: ${passedAeo}/${aeoChecks.length} checks passed.`);
+  }
+
+  // 3. Optional Gemini AI Studio Audit (SEO/AEO snapshot report)
   let aiReport = "";
-  if (args.noAi) {
-    console.log("\nSkipping AI audit (--no-ai passed).");
+  const shouldRunSnapshotAi = !args.noAi && (!args.geo || args.aeo);
+  if (!shouldRunSnapshotAi) {
+    if (args.noAi) console.log("\nSkipping AI audit (--no-ai passed).");
   } else if (!apiKey) {
     console.log(
       "\nℹ️  No GEMINI_API_KEY found. Add GEMINI_API_KEY=your_key to .env.local to run the free Google AI Studio AEO analysis.",
     );
   } else {
-    console.log(`\n🤖 Running AEO analysis with Google AI Studio (${args.model})...`);
+    console.log(`\n🤖 Running AEO/SEO analysis with Google AI Studio (${args.model})...`);
     const snapshot = {
       baseUrl: args.url,
       auditedAt: new Date().toISOString(),
       discoveryFiles: discoveryChecks,
+      aeoChecks,
       robotsTxt: robotsRes.text.slice(0, 1500),
-      llmsTxt: llmsRes.text.slice(0, 3500),
+      llmsTxt: llmsRes.text.slice(0, 4000),
       pages: pageResults.map((p) => ({
         path: p.path,
         status: p.status,
@@ -342,6 +624,7 @@ async function main() {
         canonical: p.canonical,
         h1s: p.h1s,
         jsonLdTypes: p.jsonLdTypes,
+        hasKeyTakeaways: p.hasKeyTakeaways,
         issues: p.issues,
       })),
     };
@@ -356,16 +639,101 @@ async function main() {
     }
   }
 
+  // 3b. GEO Readiness & Live Citation Check
+  let geoChecks = [];
+  let geoResults = [];
+  let geoAiReport = "";
+  if (args.geo) {
+    geoChecks = runGeoReadinessChecks(rssRes.text, llmsRes.text, llmsFullRes.text, pageResults);
+    const passedGeo = geoChecks.filter((c) => c.ok).length;
+    console.log("\n── GEO Readiness Checks ──────────────────────────────────");
+    for (const c of geoChecks) {
+      console.log(`${c.ok ? "✅" : "⚠️"} ${c.name}`);
+      console.log(`     ↳ ${c.detail}`);
+    }
+    console.log(`GEO readiness: ${passedGeo}/${geoChecks.length} checks passed.`);
+
+    if (args.noAi) {
+      console.log("\nSkipping AI GEO check (--no-ai passed).");
+    } else if (!apiKey) {
+      console.log(
+        "\nℹ️  No GEMINI_API_KEY found. Add GEMINI_API_KEY=your_key to .env.local to run Gemini GEO checks.",
+      );
+    } else {
+      console.log(`\n🌐 Checking live GEO citations via Google Search Grounding (${args.model})...`);
+      const live = await runGeoLiveChecks(apiKey, args.model);
+      geoResults = live.results;
+
+      if (live.groundingQuotaBlocked) {
+        console.log(
+          "ℹ️  Google Search Grounding returned HTTP 429 (requires billed AI Studio tier). Falling back to free-tier Gemini GEO Authority Audit...",
+        );
+        try {
+          geoAiReport = await runGeminiGeoAudit(apiKey, args.model, {
+            baseUrl: args.url,
+            geoChecks,
+            llmsTxt: llmsRes.text.slice(0, 3500),
+            blogPages: pageResults
+              .filter((p) => p.path.startsWith("/blog/"))
+              .map((p) => ({
+                path: p.path,
+                title: p.title,
+                description: p.description,
+                hasTable: p.hasTable,
+                hasKeyTakeaways: p.hasKeyTakeaways,
+              })),
+          });
+          console.log("\n══════════════════════════════════════════════════════════");
+          console.log(geoAiReport);
+          console.log("══════════════════════════════════════════════════════════\n");
+        } catch (err) {
+          console.error(`❌ Gemini GEO audit error: ${err.message}`);
+        }
+      } else {
+        let mentionedCount = 0;
+        let citedCount = 0;
+        console.log("\n── Live GEO Citation Results ─────────────────────────────");
+        for (const r of geoResults) {
+          if (r.error) {
+            console.log(`❌ "${r.query}" -> Error: ${r.error}`);
+            continue;
+          }
+          if (r.mentioned) mentionedCount++;
+          if (r.citedDomain || r.citedGitHub) citedCount++;
+          const icon = r.citedDomain ? "✅" : r.mentioned || r.citedGitHub ? "🟡" : "⚪";
+          const badges = [
+            r.mentioned ? "Mentioned" : "Not mentioned",
+            r.citedDomain
+              ? "soufianehamdach.me cited"
+              : r.citedGitHub
+                ? "GitHub cited"
+                : "No site citation yet",
+          ].join(" | ");
+          console.log(`${icon} "${r.query}"`);
+          console.log(`     ↳ ${badges}`);
+          if (r.sources.length > 0) {
+            console.log(`     ↳ Sources: ${r.sources.map((s) => s.title || s.uri).join(", ")}`);
+          }
+        }
+        console.log(
+          `\nGEO summary: Mentioned in ${mentionedCount}/${geoResults.length} queries, cited in ${citedCount}/${geoResults.length} queries.`,
+        );
+      }
+    }
+  }
+
   // 4. Save Markdown report to .aeo-reports/
   const reportDir = path.resolve(process.cwd(), ".aeo-reports");
   fs.mkdirSync(reportDir, { recursive: true });
   const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-  const reportPath = path.join(reportDir, `audit-${stamp}.md`);
+  const modeTag = args.aeo && args.geo ? "aeo-geo" : args.geo ? "geo" : args.aeo ? "aeo" : "audit";
+  const reportPath = path.join(reportDir, `${modeTag}-${stamp}.md`);
 
   const md = [
-    `# SEO & AEO Audit Report — ${args.url}`,
+    `# SEO / AEO / GEO Audit Report — ${args.url}`,
     ``,
     `- **Date:** ${new Date().toISOString()}`,
+    `- **Mode:** ${modeTag}`,
     `- **Pages Audited:** ${pageResults.length}`,
     `- **Technical Warnings:** ${totalIssues}`,
     ``,
@@ -375,6 +743,13 @@ async function main() {
         `- \`${d.name}\`: HTTP ${d.status} (${d.bytes} bytes)${d.leaks.length ? ` — **LEAK: ${d.leaks.join(", ")}**` : ""}`,
     ),
     ``,
+    aeoChecks.length
+      ? [
+          `## AEO Readiness Checks`,
+          ...aeoChecks.map((c) => `- ${c.ok ? "✅" : "⚠️"} **${c.name}**: ${c.detail}`),
+          ``,
+        ].join("\n")
+      : "",
     `## Page Technical Checks`,
     `| Route | Status | JSON-LD | Warnings |`,
     `| --- | --- | --- | --- |`,
@@ -383,8 +758,31 @@ async function main() {
         `| \`${p.path}\` | ${p.status} | ${p.jsonLdTypes.join(", ") || "none"} | ${p.issues.join("; ") || "None"} |`,
     ),
     ``,
-    aiReport ? `## Gemini AI Studio AEO Analysis (${args.model})\n\n${aiReport}\n` : "",
-  ].join("\n");
+    geoChecks.length
+      ? [
+          `## GEO Readiness Checks`,
+          ...geoChecks.map((c) => `- ${c.ok ? "✅" : "⚠️"} **${c.name}**: ${c.detail}`),
+          ``,
+        ].join("\n")
+      : "",
+    geoResults.length
+      ? [
+          `## Live GEO Citation Results (Google Search Grounding — ${args.model})`,
+          `| Query | Mentioned | Cited | Top Grounding Sources |`,
+          `| --- | --- | --- | --- |`,
+          ...geoResults.map((r) =>
+            r.error
+              ? `| ${r.query} | Error | - | ${r.error} |`
+              : `| ${r.query} | ${r.mentioned ? "✅ Yes" : "No"} | ${r.citedDomain ? "✅ soufianehamdach.me" : r.citedGitHub ? "🟡 GitHub" : "No"} | ${r.sources.map((s) => s.title || s.uri).join(", ") || "None"} |`,
+          ),
+          ``,
+        ].join("\n")
+      : "",
+    geoAiReport ? `## Gemini AI Studio GEO Authority Audit (${args.model})\n\n${geoAiReport}\n` : "",
+    aiReport ? `## Gemini AI Studio AEO/SEO Analysis (${args.model})\n\n${aiReport}\n` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   fs.writeFileSync(reportPath, md, "utf8");
   console.log(`📄 Report saved to: ${path.relative(process.cwd(), reportPath)}\n`);
