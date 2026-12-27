@@ -1,7 +1,6 @@
 "use client";
 
 import ThemeToggle from "@/components/theme-toggle";
-import Reveal from "@/components/ui/reveal";
 import {
   GitHubIcon,
   LinkedInIcon,
@@ -13,24 +12,19 @@ import {
 export default function HeroSection() {
   return (
     <div>
-      <Reveal delay={0}>
-        <div className="flex flex-row justify-between gap-3 mb-3">
-          <h1
-            className="text-4xl font-black"
-            style={{ fontFamily: "Exposure-50" }}
-          >
-            hey, I<span className="font-sans">&apos;</span>m Soufiane
-          </h1>
-          <ThemeToggle />
-        </div>
-      </Reveal>
-      <Reveal delay={0.1}>
-        <p className="text-lg font-sans text-muted mb-3">
-          full stack developer & mobile engineer
-        </p>
-      </Reveal>
-      <Reveal delay={0.2}>
-        <div className="flex flex-row gap-3 mb-8">
+      <div className="flex flex-row justify-between gap-3 mb-3">
+        <h1
+          className="text-4xl font-black"
+          style={{ fontFamily: "Exposure-50" }}
+        >
+          hey, I<span className="font-sans">&apos;</span>m Soufiane
+        </h1>
+        <ThemeToggle />
+      </div>
+      <p className="text-lg font-sans text-muted mb-3">
+        full stack developer &amp; mobile engineer
+      </p>
+      <div className="flex flex-row gap-3 mb-8">
           {/* LinkedIn Profile */}
           <a
             href="https://www.linkedin.com/in/soufianehamdach/"
@@ -88,30 +82,27 @@ export default function HeroSection() {
           </a>
           */}
         </div>
-      </Reveal>
-      <Reveal delay={0.3}>
-        <p className="text-lg text-muted mb-8">
-          I build high-performance full-stack web applications, cross-platform mobile apps, and AI tools from Morocco.
-          I care deeply about the details —{" "}
-          <span
-            className="italic font-exposure text-foreground"
-            style={{ fontFamily: "Exposure-30" }}
-          >
-            responsive
-          </span>{" "}
-          interfaces,{" "}
-          <span
-            className="italic font-exposure text-foreground"
-            style={{ fontFamily: "Exposure-30" }}
-          >
-            scalable
-          </span>{" "}
-          architecture, and clean maintainable code.
-          <br />
-          <br />
-          My core stack centers on TypeScript, Next.js, and React Native on the frontend, with NestJS, Laravel, Node.js, PostgreSQL, and Docker powering real-time and MCP-ready backends.
-        </p>
-      </Reveal>
+      <p className="text-lg text-muted mb-8">
+        I build high-performance full-stack web applications, cross-platform mobile apps, and AI tools from Morocco.
+        I care deeply about the details —{" "}
+        <span
+          className="italic font-exposure text-foreground"
+          style={{ fontFamily: "Exposure-30" }}
+        >
+          responsive
+        </span>{" "}
+        interfaces,{" "}
+        <span
+          className="italic font-exposure text-foreground"
+          style={{ fontFamily: "Exposure-30" }}
+        >
+          scalable
+        </span>{" "}
+        architecture, and clean maintainable code.
+        <br />
+        <br />
+        My core stack centers on TypeScript, Next.js, and React Native on the frontend, with NestJS, Laravel, Node.js, PostgreSQL, and Docker powering real-time and MCP-ready backends.
+      </p>
     </div>
   );
 }

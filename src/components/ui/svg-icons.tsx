@@ -235,7 +235,7 @@ export const PlayIcon: React.FC<IconProps> = ({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       xmlnsXlink="http://www.w3.org/1999/xlink"
-      role="img"
+      aria-hidden="true"
       className={className}
       {...props}
     >
@@ -264,7 +264,7 @@ export const PauseIcon: React.FC<IconProps> = ({
       xmlns="http://www.w3.org/2000/svg"
       xmlnsXlink="http://www.w3.org/1999/xlink"
       className={className}
-      role="img"
+      aria-hidden="true"
       {...props}
     >
       <path
@@ -295,7 +295,7 @@ export const LinkIcon: React.FC<IconProps> = ({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       xmlnsXlink="http://www.w3.org/1999/xlink"
-      role="img"
+      aria-hidden="true"
       className={className}
       {...props}
     >

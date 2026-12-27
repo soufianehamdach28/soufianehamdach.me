@@ -95,6 +95,7 @@ export function TurnstileProvider({
   const [status, setStatus] = useState<VerificationStatus>("verifying");
   const [email, setEmail] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const [shouldLoad, setShouldLoad] = useState(false);
   const widgetContainerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
 
@@ -112,10 +113,13 @@ export function TurnstileProvider({
   }, []);
 
   const retry = useCallback(() => {
+    setShouldLoad(true);
     setStatus("verifying");
     setAttempt((n) => n + 1);
   }, []);
 
+  // Defer loading Cloudflare Turnstile until first user interaction or #CONTACT
+  // nears the viewport so initial LCP/TBT stay fast while keeping full bot protection.
   useEffect(() => {
     try {
       const cached = sessionStorage.getItem(STORAGE_KEY);
@@ -134,7 +138,47 @@ export function TurnstileProvider({
       // ignore storage errors
     }
 
+    if (shouldLoad) return;
+
+    const triggerLoad = () => setShouldLoad(true);
+    const events: (keyof WindowEventMap)[] = [
+      "pointerdown",
+      "keydown",
+      "scroll",
+      "touchstart",
+    ];
+    for (const evt of events) {
+      window.addEventListener(evt, triggerLoad, { passive: true, once: true });
+    }
+
+    let observer: IntersectionObserver | null = null;
+    const contactEl = document.getElementById("CONTACT");
+    if (contactEl && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            triggerLoad();
+            observer?.disconnect();
+          }
+        },
+        { rootMargin: "400px" }
+      );
+      observer.observe(contactEl);
+    }
+
+    return () => {
+      for (const evt of events) {
+        window.removeEventListener(evt, triggerLoad);
+      }
+      observer?.disconnect();
+    };
+  }, [shouldLoad, applyVerified]);
+
+  useEffect(() => {
+    if (!shouldLoad || status === "verified") return;
+
     if (!TURNSTILE_VERIFY_URL) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setStatus("error");
       return;
     }
@@ -268,7 +312,7 @@ export function TurnstileProvider({
         widgetIdRef.current = null;
       }
     };
-  }, [attempt, applyVerified, resolvedTheme]);
+  }, [shouldLoad, status, attempt, applyVerified, resolvedTheme]);
 
   const isVerified = status === "verified";
 
@@ -278,6 +322,7 @@ export function TurnstileProvider({
       {!isVerified && (
         <div
           ref={widgetContainerRef}
+          role="region"
           className="fixed bottom-4 right-4 z-50"
           aria-label="Cloudflare human verification"
         />
