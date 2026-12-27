@@ -26,6 +26,45 @@ A classic E2EE UX trap is losing message history when switching devices. To solv
 2. The NestJS backend applies **server-side envelope encryption** and strict attempt rate limiting before persisting the wrapped blob.
 3. On a new device, entering the PIN unlocks the key locally so past messages decrypt seamlessly.
 
+## Cryptographic Primitives & Trust Boundaries
+
+<table>
+  <thead>
+    <tr>
+      <th>Layer</th>
+      <th>Algorithm / Mechanism</th>
+      <th>Where It Runs</th>
+      <th>Server Visibility</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Key Agreement</strong></td>
+      <td><code>ECDH P-256</code></td>
+      <td>Browser (Web Crypto API)</td>
+      <td>Public keys only</td>
+    </tr>
+    <tr>
+      <td><strong>Key Derivation</strong></td>
+      <td><code>HKDF-SHA256</code></td>
+      <td>Browser (client-side)</td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><strong>Message &amp; Media Encryption</strong></td>
+      <td><code>AES-256-GCM</code> + 96-bit random IV</td>
+      <td>Browser before Socket.IO / S3</td>
+      <td>Ciphertext &amp; IV only</td>
+    </tr>
+    <tr>
+      <td><strong>Multi-Device Backup</strong></td>
+      <td>6-digit PIN KDF + server envelope encryption</td>
+      <td>Browser + NestJS rate-limited API</td>
+      <td>Double-wrapped blob only</td>
+    </tr>
+  </tbody>
+</table>
+
 ## Real-Time Delivery with Socket.IO & Redis
 
 Once encrypted, ciphertext payloads flow through **NestJS 11** WebSocket gateways with per-event rate limiting, Redis-backed presence/typing indicators, and BullMQ jobs for VAPID Web Push notifications — keeping message delivery fast while the server stays blind to message contents.

@@ -16,7 +16,7 @@ export const blogPosts: BlogPost[] = [
     seoTitle: "MCP Transports: stdio vs Streamable HTTP",
     slug: "mcp-transport-architecture-stdio-vs-streamable-http",
     description:
-      "A practical TypeScript engineering comparison of stdio vs. Streamable HTTP transports for Model Context Protocol (MCP) servers, based on building Shopify Product MCP.",
+      "A practical TypeScript comparison of stdio vs. Streamable HTTP transports for Model Context Protocol (MCP) servers, from building Shopify Product MCP.",
     date: "2026-12-27",
     readingTime: "6 min read",
     tags: ["MCP", "TypeScript", "AI Agents", "Architecture", "Node.js"],

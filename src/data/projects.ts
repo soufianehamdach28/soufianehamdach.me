@@ -27,7 +27,7 @@ export const projects: Project[] = [
   {
     title: "Sayplaza",
     slug: "social-network",
-    description: "Real-time social network with E2EE chat, NestJS, Socket.IO & Next.js",
+    description: "Real-time social network with E2EE direct chat built with Next.js, NestJS, Socket.IO & Redis",
     longDescription:
       "A full-stack, real-time social networking platform engineered with NestJS, Next.js 16, Socket.IO, PostgreSQL (Prisma + pg_trgm), Redis/BullMQ, and Web Crypto E2EE direct messaging, deployed on AWS EC2 with Docker.",
     image: "/images/sayplaza.webp",
@@ -75,7 +75,7 @@ export const projects: Project[] = [
   {
     title: "WordWeaver",
     slug: "wordweaver",
-    description: "Interactive text analyzer & manipulation tool with Speech Synthesis",
+    description: "Interactive client-side text analyzer & manipulation utility with Web Speech Synthesis playback",
     longDescription:
       "A fast, lightweight text analyzer and manipulation tool built with React. Features case conversions, number and link extraction, speech synthesis audio playback, real-time metrics, and dark mode.",
     image: "/images/wordweaver.webp",
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     title: "5link",
     seoTitle: "5link — Link Aggregation & Bio-Link App",
     slug: "5link",
-    description: "Full-stack link aggregation & bio-link platform with Express & React",
+    description: "Full-stack link aggregation & bio-link web platform with click analytics built on Express & React",
     longDescription:
       "A full-stack link management and bio-link web application. Features custom link collections, click analytics, and clean REST API integration built with Express.js and modern frontend UI.",
     image: "/images/5link.webp",

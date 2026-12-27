@@ -4,15 +4,52 @@ While building [Shopify Product MCP](/projects/shopify-product-mcp)—an open-so
 
 ## Transport Comparison Matrix
 
-| Dimension | `stdio` Transport | `Streamable HTTP` Transport |
-| --- | --- | --- |
-| **Execution Model** | Local child process spawned by the MCP host | Standalone HTTP server (Node.js, Docker, or serverless) |
-| **Best Clients** | Claude Desktop, Cursor, local CLI agents | Web apps, multi-user SaaS, remote AI agents |
-| **Cold-Start / Latency** | ~100–300 ms process spawn; sub-ms IPC after startup | Zero spawn overhead on warm server; network RTT applies |
-| **Authentication** | Inherits local OS / `.env` credentials | Standard HTTP Bearer / OAuth 2.1 headers |
-| **Multi-User Scaling** | 1 process per user session (local machine only) | Shared stateless or session-scoped server horizontally scaled |
-| **Caching Strategy** | Per-process in-memory Map | Shared Redis / HTTP cache across all clients |
-| **Logging Pitfall** | Writing to `stdout` breaks JSON-RPC framing (must use `stderr`) | Standard `stdout`/`stderr` structured logging works freely |
+<table>
+  <thead>
+    <tr>
+      <th>Dimension</th>
+      <th><code>stdio</code> Transport</th>
+      <th><code>Streamable HTTP</code> Transport</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Execution Model</strong></td>
+      <td>Local child process spawned by the MCP host</td>
+      <td>Standalone HTTP server (Node.js, Docker, or serverless)</td>
+    </tr>
+    <tr>
+      <td><strong>Best Clients</strong></td>
+      <td>Claude Desktop, Cursor, local CLI agents</td>
+      <td>Web apps, multi-user SaaS, remote AI agents</td>
+    </tr>
+    <tr>
+      <td><strong>Startup &amp; Latency</strong></td>
+      <td>~100–300 ms process spawn; sub-ms IPC after startup</td>
+      <td>Zero spawn overhead on warm server; network RTT applies</td>
+    </tr>
+    <tr>
+      <td><strong>Authentication</strong></td>
+      <td>Inherits local OS / <code>.env</code> credentials</td>
+      <td>Standard HTTP Bearer / OAuth 2.1 headers</td>
+    </tr>
+    <tr>
+      <td><strong>Multi-User Scaling</strong></td>
+      <td>1 process per user session (local machine only)</td>
+      <td>Shared stateless or session-scoped server horizontally scaled</td>
+    </tr>
+    <tr>
+      <td><strong>Caching Strategy</strong></td>
+      <td>Per-process in-memory Map</td>
+      <td>Shared Redis / HTTP cache across all clients</td>
+    </tr>
+    <tr>
+      <td><strong>Logging Pitfall</strong></td>
+      <td>Writing to <code>stdout</code> breaks JSON-RPC framing (must use <code>stderr</code>)</td>
+      <td>Standard <code>stdout</code>/<code>stderr</code> structured logging works freely</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Why Supporting Both Transports Wins
 

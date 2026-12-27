@@ -6,7 +6,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "FAQ — Hiring, Stack & Architecture",
   description:
-    "Frequently asked questions about Soufiane Hamdach: availability, full-stack & mobile tech stack (Next.js, NestJS, React Native, Laravel), AI/MCP tooling, and project architecture.",
+    "Frequently asked questions about Soufiane Hamdach: remote availability, Next.js, NestJS, React Native, Laravel, AI/MCP tooling, and projects.",
   alternates: {
     canonical: "/faq",
   },
