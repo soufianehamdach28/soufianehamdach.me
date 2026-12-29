@@ -1,15 +1,61 @@
+## What Is a Shopify Catalog MCP Server?
+
+A **Shopify catalog MCP server** is a Model Context Protocol server that lets AI assistants like Claude, Cursor, and custom agents search, filter, and compare products from any public Shopify storefront using structured JSON endpoints (`/products.json` and `/collections.json`)—without fragile HTML scraping or merchant Admin API credentials.
+
 ## Why Build an MCP Server for Shopify Catalogs
 
-The **Model Context Protocol (MCP)** lets AI assistants like Claude and Cursor call structured tools instead of scraping fragile HTML pages. Many Shopify storefronts expose public JSON catalog endpoints (`/products.json`, `/collections.json`, and `/collections/{handle}/products.json`), making them a great fit for a clean, read-only MCP toolset.
+Rather than dumping raw 5,000-product JSON blobs into an LLM context window, **Shopify Product MCP** normalizes upstream responses into compact, typed payloads and exposes six focused tools over both `stdio` and `Streamable HTTP`.
 
-## Designing Focused Tools for AI Agents
+## MCP Tools & Shopify Endpoints Reference
 
-Rather than dumping raw 5,000-product JSON blobs into an LLM context window, **Shopify Product MCP** exposes six targeted tools:
-
-- `get_store_overview` — returns catalog counts, vendors, product types, and price ranges so an agent can orient itself quickly.
-- `list_collections` & `list_collection_products` — browses public collections with product counts.
-- `search_products` — supports keyword queries, price bounds (`min_price`, `max_price`), stock filtering (`in_stock_only`), vendor/type filters, and sorting (`price_asc`, `price_desc`, `relevance`).
-- `get_product` & `compare_products` — fetches detailed variants or compares 2–5 products side by side.
+<table>
+  <thead>
+    <tr>
+      <th>MCP Tool</th>
+      <th>Key Parameters</th>
+      <th>Public Shopify Endpoint</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>get_store_overview</code></td>
+      <td><code>store_url</code></td>
+      <td><code>/products.json</code></td>
+      <td>Returns catalog counts, vendors, types, and price ranges</td>
+    </tr>
+    <tr>
+      <td><code>list_collections</code></td>
+      <td><code>store_url</code></td>
+      <td><code>/collections.json</code></td>
+      <td>Lists public collections with product counts</td>
+    </tr>
+    <tr>
+      <td><code>list_collection_products</code></td>
+      <td><code>store_url</code>, <code>handle</code></td>
+      <td><code>/collections/&#123;handle&#125;/products.json</code></td>
+      <td>Browses products inside a specific collection</td>
+    </tr>
+    <tr>
+      <td><code>search_products</code></td>
+      <td><code>query</code>, <code>min_price</code>, <code>max_price</code>, <code>in_stock_only</code>, <code>sort</code></td>
+      <td><code>/products.json</code> (paginated)</td>
+      <td>Keyword search, price/stock filtering, and sorting</td>
+    </tr>
+    <tr>
+      <td><code>get_product</code></td>
+      <td><code>store_url</code>, <code>handle</code></td>
+      <td><code>/products/&#123;handle&#125;.json</code></td>
+      <td>Fetches full variants, options, and availability</td>
+    </tr>
+    <tr>
+      <td><code>compare_products</code></td>
+      <td><code>store_url</code>, <code>handles[]</code></td>
+      <td><code>/products/&#123;handle&#125;.json</code></td>
+      <td>Compares 2–5 products side by side</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Security & Performance Guardrails
 
@@ -17,6 +63,6 @@ Accepting an arbitrary store domain from a user or AI client requires strict def
 
 - **SSRF Protection**: Every store hostname is validated to allow only public HTTPS domains — localhost, private IP ranges, and reserved suffixes (`.internal`, `.local`) are rejected before any outbound request fires, including across HTTP redirects.
 - **In-Memory TTL Cache & Request Deduplication**: Paginated catalog fetches are cached for 60 seconds with an in-flight request map so concurrent queries don't hammer the target store.
-- **Dual Transports**: Supports both **Streamable HTTP** (`/mcp`) for remote clients and **stdio** for local desktop MCP integrations, plus a browser UI for human exploration.
+- **Dual Transports**: Supports both **Streamable HTTP** (`/mcp`) for remote clients and **stdio** for local desktop MCP integrations, plus a browser UI for human exploration. Read the full transport breakdown in [MCP Server Transport Architecture: stdio vs. Streamable HTTP](/blog/mcp-transport-architecture-stdio-vs-streamable-http).
 
-Explore the full architecture on the [Shopify Product MCP project page](/projects/shopify-product-mcp).
+Explore the full architecture on the [Shopify Product MCP project page](/projects/shopify-product-mcp), or see [Services & Hiring](/services) if you need a custom MCP server or AI integration built for your product.

@@ -45,6 +45,7 @@ export default function BlogPage() {
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      name: "Breadcrumb",
       itemListElement: [
         {
           "@type": "ListItem",

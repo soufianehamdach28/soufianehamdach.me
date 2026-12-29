@@ -19,6 +19,12 @@ export const faqItems: FaqItem[] = [
   },
   {
     category: "Hiring & Availability",
+    question: "What freelance software development services does Soufiane Hamdach offer?",
+    answer:
+      "Soufiane delivers four core services: full-stack web apps and SaaS platforms (Next.js, NestJS, Laravel, PostgreSQL), cross-platform mobile apps (React Native and Expo), AI integrations and custom TypeScript Model Context Protocol (MCP) servers, and real-time WebSocket or end-to-end encrypted messaging systems.",
+  },
+  {
+    category: "Hiring & Availability",
     question: "What languages does Soufiane Hamdach work in?",
     answer:
       "Soufiane works professionally in English, French, and Arabic. Both English and French versions of his resume/CV are available directly from the Get in Touch section on soufianehamdach.me.",

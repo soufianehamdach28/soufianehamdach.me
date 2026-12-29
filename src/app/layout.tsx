@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     template: "%s — Soufiane Hamdach",
   },
   description:
-    "Portfolio of Soufiane Hamdach, Full Stack Developer and Mobile Engineer specializing in Next.js, React Native, NestJS, Laravel, and PostgreSQL.",
+    "Hire Soufiane Hamdach — Full Stack & Mobile Engineer (Morocco, EN/FR) for Next.js, React Native, NestJS, Laravel & AI/MCP apps. Freelance & remote.",
   keywords: [
     "Soufiane Hamdach",
     "Hamdach Soufiane",
@@ -150,7 +150,42 @@ export default function RootLayout({
                   addressCountry: "Morocco",
                 },
                 description:
-                  "Full Stack Developer and Mobile Engineer passionate about building scalable, high-performance web and mobile applications using Next.js, React Native, NestJS, and PostgreSQL.",
+                  "Full Stack Developer and Mobile Engineer based in Morocco (EN/FR), available for freelance projects and remote engineering roles specializing in Next.js, React Native, NestJS, Laravel, PostgreSQL, and AI/MCP systems.",
+                knowsLanguage: ["English", "French", "Arabic"],
+                makesOffer: [
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Full-Stack Web Apps & SaaS (Next.js, NestJS, Laravel, PostgreSQL)",
+                      url: "https://soufianehamdach.me/services",
+                    },
+                  },
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Cross-Platform Mobile Apps (React Native / Expo)",
+                      url: "https://soufianehamdach.me/services",
+                    },
+                  },
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "AI Integrations & Model Context Protocol (MCP) Servers",
+                      url: "https://soufianehamdach.me/services",
+                    },
+                  },
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Real-Time Systems & End-to-End Encrypted Messaging",
+                      url: "https://soufianehamdach.me/services",
+                    },
+                  },
+                ],
                 knowsAbout: [
                   "Full Stack Web Development",
                   "Mobile Application Development",

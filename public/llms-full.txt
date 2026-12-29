@@ -79,6 +79,13 @@ Soufiane Hamdach is a Full Stack Developer and Mobile Engineer focused on shippi
 - **Building a Shopify Product Catalog MCP Server for Claude & AI Agents** (https://soufianehamdach.me/blog/shopify-product-catalog-mcp-server): Designing 6 targeted MCP tools over Streamable HTTP & stdio with SSRF protection and 60s caching.
 - **Async AI Study Pipelines in React Native with NestJS, BullMQ, and Redis** (https://soufianehamdach.me/blog/async-ai-pipelines-react-native-nestjs-bullmq): Offloading PDF parsing, summarization, flashcards, and cited Q&A to background workers.
 
+## Services & Hiring (https://soufianehamdach.me/services)
+- **Full-Stack Web Apps & SaaS**: Next.js, TypeScript, NestJS, Laravel (PHP), PostgreSQL, MySQL, Redis, Docker, AWS EC2.
+- **Cross-Platform Mobile Apps**: React Native / Expo (iOS & Android), real-time chat, geolocation, barcode scanning, push notifications.
+- **AI Integrations & MCP Servers**: TypeScript Model Context Protocol (MCP) servers (`stdio` & `Streamable HTTP`) for Claude & AI agents, plus BullMQ + Redis async LLM pipelines.
+- **Real-Time & Secure Messaging**: Socket.IO / WebSockets, browser-native Web Crypto API E2EE (ECDH P-256, HKDF, AES-256-GCM).
+- **Availability**: Open to both freelance client projects and full-time remote software engineering roles globally (Europe, North America, MENA — English, French, Arabic · UTC+1).
+
 ## Frequently Asked Questions (https://soufianehamdach.me/faq)
 - **Role & Location**: Full Stack Developer & Mobile Engineer based in Morocco (UTC+1), available for remote full-time engineering roles and freelance engagements.
 - **Languages**: English, French, and Arabic (bilingual EN/FR resumes available on the portfolio).

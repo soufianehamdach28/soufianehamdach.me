@@ -151,6 +151,7 @@ export default async function ProjectDetailPage({
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      name: "Breadcrumb",
       itemListElement: [
         {
           "@type": "ListItem",

@@ -38,6 +38,7 @@ export default function ProjectsPage() {
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      name: "Breadcrumb",
       itemListElement: [
         {
           "@type": "ListItem",

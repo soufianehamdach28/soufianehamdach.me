@@ -7,7 +7,7 @@ import {
   LinkedInIcon,
   MailIcon,
 } from "@/components/ui/svg-icons";
-import { ArrowUpRight, BookOpen, Check, Copy, HelpCircle, Loader2, RefreshCw, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, BookOpen, Briefcase, Check, Copy, HelpCircle, Loader2, RefreshCw, ShieldCheck } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
@@ -109,6 +109,14 @@ export default function ContactSection() {
       <footer className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-foreground/10 pt-6 text-sm text-muted">
         <p>Soufiane Hamdach · Based in Morocco</p>
         <div className="flex items-center gap-4">
+          <Link
+            href="/services"
+            aria-label="Services"
+            className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors duration-200"
+          >
+            <Briefcase className="h-4 w-4" />
+            <span>Services</span>
+          </Link>
           <Link
             href="/blog"
             aria-label="Blog"

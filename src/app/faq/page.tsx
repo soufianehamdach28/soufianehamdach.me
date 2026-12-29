@@ -45,6 +45,7 @@ export default function FaqPage() {
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
+      name: "Breadcrumb",
       itemListElement: [
         {
           "@type": "ListItem",

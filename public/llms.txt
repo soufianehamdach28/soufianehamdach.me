@@ -2,10 +2,11 @@
 
 > Full Stack Developer & Mobile Engineer based in Morocco specializing in Next.js, React Native, NestJS, Laravel (PHP), PostgreSQL, real-time WebSockets, and AI/MCP tooling.
 
-## About
-Soufiane Hamdach (Hamdach Soufiane) builds production full-stack web applications, cross-platform mobile apps, and AI-integrated developer tools. Open to remote software engineering roles and select freelance engagements.
+## About & Hiring
+Soufiane Hamdach (Hamdach Soufiane) builds production full-stack web applications, cross-platform mobile apps, real-time systems, and AI/MCP developer tools. Open to **full-time remote engineering roles** and **freelance client projects** across Europe, North America, and MENA (English, French, Arabic · UTC+1).
 
 - Website: https://soufianehamdach.me
+- Services & Hiring: https://soufianehamdach.me/services
 - GitHub: https://github.com/soufianehamdach28
 - LinkedIn: https://www.linkedin.com/in/soufianehamdach/
 - Contact & Bilingual CV (EN/FR): https://soufianehamdach.me/#CONTACT
@@ -36,7 +37,8 @@ Soufiane Hamdach (Hamdach Soufiane) builds production full-stack web application
 - [Building a Shopify Product Catalog MCP Server for Claude & AI Agents](https://soufianehamdach.me/blog/shopify-product-catalog-mcp-server)
 - [Async AI Study Pipelines in React Native with NestJS, BullMQ, and Redis](https://soufianehamdach.me/blog/async-ai-pipelines-react-native-nestjs-bullmq)
 
-## FAQ & Full Documentation
+## FAQ, Services & Full Documentation
+- [Services & Hiring](https://soufianehamdach.me/services)
 - [Frequently Asked Questions (FAQ)](https://soufianehamdach.me/faq)
 - [Complete Portfolio Context](https://soufianehamdach.me/llms-full.txt)
 - [All Projects](https://soufianehamdach.me/projects)
