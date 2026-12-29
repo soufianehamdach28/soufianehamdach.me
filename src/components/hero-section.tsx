@@ -8,6 +8,7 @@ import {
   // XIcon,
   // InstagramIcon,
 } from "@/components/ui/svg-icons";
+import { trackEvent } from "@/lib/analytics";
 
 export default function HeroSection() {
   return (
@@ -35,6 +36,12 @@ export default function HeroSection() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
+            onClick={() =>
+              trackEvent("social_profile_click", {
+                platform: "linkedin",
+                location: "hero",
+              })
+            }
             className="hover:scale-105 active:scale-[0.96] transition-transform duration-[160ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
           >
             <LinkedInIcon className="text-muted hover:text-foreground transition-colors duration-200" />
@@ -46,6 +53,12 @@ export default function HeroSection() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
+            onClick={() =>
+              trackEvent("social_profile_click", {
+                platform: "github",
+                location: "hero",
+              })
+            }
             className="hover:scale-105 active:scale-[0.96] transition-transform duration-[160ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
           >
             <GitHubIcon className="text-muted hover:text-foreground transition-colors duration-200" />

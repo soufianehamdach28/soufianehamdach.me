@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
 import { ChevronDown, Download, FileText } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
@@ -137,7 +138,13 @@ export default function ResumeDropdown({
                   href={option.href}
                   download={option.filename}
                   role="menuitem"
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => {
+                    trackEvent("cv_download", {
+                      language: option.lang,
+                      file_name: option.filename,
+                    });
+                    setIsOpen(false);
+                  }}
                   className="group flex items-center justify-between rounded-lg px-2.5 py-2 text-sm text-muted hover:bg-foreground/5 hover:text-foreground transition-colors duration-150"
                 >
                   <span className="flex items-center gap-2">

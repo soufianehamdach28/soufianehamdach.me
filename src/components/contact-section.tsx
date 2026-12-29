@@ -7,6 +7,7 @@ import {
   LinkedInIcon,
   MailIcon,
 } from "@/components/ui/svg-icons";
+import { trackEvent } from "@/lib/analytics";
 import { ArrowUpRight, BookOpen, Briefcase, Check, Copy, HelpCircle, Loader2, RefreshCw, ShieldCheck } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
@@ -21,6 +22,7 @@ export default function ContactSection() {
     if (!email) return;
     try {
       await navigator.clipboard.writeText(email);
+      trackEvent("contact_email_copy", { location: "contact_section" });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -49,6 +51,9 @@ export default function ContactSection() {
           <>
             <a
               href={`mailto:${email}`}
+              onClick={() =>
+                trackEvent("contact_email_click", { location: "contact_section" })
+              }
               onMouseEnter={() => setIsMailHovered(true)}
               onMouseLeave={() => setIsMailHovered(false)}
               className="group inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background hover:opacity-90 active:scale-[0.97] transition-all duration-150"
@@ -112,6 +117,7 @@ export default function ContactSection() {
           <Link
             href="/services"
             aria-label="Services"
+            onClick={() => trackEvent("services_nav_click", { location: "footer" })}
             className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors duration-200"
           >
             <Briefcase className="h-4 w-4" />
@@ -138,6 +144,12 @@ export default function ContactSection() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
+            onClick={() =>
+              trackEvent("social_profile_click", {
+                platform: "linkedin",
+                location: "footer",
+              })
+            }
             className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors duration-200"
           >
             <LinkedInIcon size={18} />
@@ -148,6 +160,12 @@ export default function ContactSection() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
+            onClick={() =>
+              trackEvent("social_profile_click", {
+                platform: "github",
+                location: "footer",
+              })
+            }
             className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors duration-200"
           >
             <GitHubIcon size={18} />
