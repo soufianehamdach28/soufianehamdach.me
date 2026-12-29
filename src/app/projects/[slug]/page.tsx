@@ -261,11 +261,11 @@ export default async function ProjectDetailPage({
         {/* Key Takeaways summary for readers & AI engines */}
         {project.longDescription && (
           <Reveal delay={0.32}>
-            <aside className="mb-10 rounded-xl border border-foreground/10 bg-foreground/[0.03] p-5">
+            <aside className="mb-10 border-l-2 border-foreground/20 pl-5 py-1">
               <p className="text-xs font-semibold uppercase tracking-widest text-foreground mb-2">
                 Key Takeaways
               </p>
-              <p className="text-sm text-muted leading-relaxed mb-3">
+              <p className="text-sm text-muted leading-relaxed mb-2.5">
                 {project.longDescription}
               </p>
               <p className="text-xs text-muted">
@@ -289,18 +289,20 @@ export default async function ProjectDetailPage({
               <p className="text-xs font-semibold uppercase tracking-widest text-muted mb-3">
                 Related Engineering Articles
               </p>
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {relatedPosts.map((post) => (
                   <Link
                     key={post.slug}
                     href={`/blog/${post.slug}`}
-                    className="group block rounded-xl border border-foreground/10 bg-foreground/[0.02] p-4 hover:border-foreground/25 transition-colors"
+                    className="group block -mx-3 rounded-xl px-3 py-3 hover:bg-foreground/5 transition-colors duration-200"
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="text-sm sm:text-base font-semibold text-foreground group-hover:underline underline-offset-4">
+                      <span className="text-sm sm:text-base font-medium text-foreground group-hover:underline underline-offset-4">
                         {post.title}
                       </span>
-                      <span className="text-xs text-muted shrink-0">Read →</span>
+                      <span className="text-xs text-muted group-hover:text-foreground transition-colors shrink-0">
+                        Read →
+                      </span>
                     </div>
                     <p className="text-xs sm:text-sm text-muted leading-relaxed">
                       {post.description}

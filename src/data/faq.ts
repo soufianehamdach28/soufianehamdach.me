@@ -15,7 +15,7 @@ export const faqItems: FaqItem[] = [
     category: "Hiring & Availability",
     question: "Is Soufiane Hamdach available for remote full-time roles or freelance projects?",
     answer:
-      "Yes. Soufiane is open to remote full-time software engineering roles as well as select freelance and contract projects across Europe, North America, and MENA. Based in Morocco (UTC+1), his timezone overlaps comfortably with European business hours and North American mornings.",
+      "Yes. Soufiane is open to remote full-time software engineering roles as well as select freelance and contract projects across Europe, North America, and MENA. Based in Morocco (UTC+0), his timezone overlaps comfortably with European business hours and North American mornings.",
   },
   {
     category: "Hiring & Availability",

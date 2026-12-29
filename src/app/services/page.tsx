@@ -158,54 +158,36 @@ export default function ServicesPage() {
           <h1 className="text-4xl font-exposure text-foreground font-black mb-3">
             Services &amp; Hiring
           </h1>
-          <p className="text-muted text-lg mb-6 leading-relaxed">
+          <p className="text-muted text-lg mb-4 leading-relaxed">
             I partner with startups, agencies, and engineering teams worldwide
             on <strong className="text-foreground">freelance projects</strong>{" "}
             and <strong className="text-foreground">full-time remote roles</strong>.
-            Based in Morocco (UTC+1), I collaborate fluently in{" "}
+            Based in Morocco (UTC+0), I collaborate fluently in{" "}
             <strong className="text-foreground">English</strong> and{" "}
             <strong className="text-foreground">French</strong> with smooth
             timezone overlap across Europe, North America, and MENA.
           </p>
+          <p className="text-xs text-muted mb-12">
+            Freelance &amp; Full-Time Remote · Morocco (UTC+0) · English, French &amp; Arabic
+          </p>
         </Reveal>
 
-        <Reveal delay={0.14}>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-12 text-sm">
-            <div className="rounded-xl border border-foreground/10 bg-foreground/[0.02] p-4">
-              <p className="text-xs uppercase tracking-widest text-muted mb-1">
-                Engagement
-              </p>
-              <p className="font-semibold text-foreground">
-                Freelance &amp; Full-Time Remote
-              </p>
-            </div>
-            <div className="rounded-xl border border-foreground/10 bg-foreground/[0.02] p-4">
-              <p className="text-xs uppercase tracking-widest text-muted mb-1">
-                Timezone
-              </p>
-              <p className="font-semibold text-foreground">
-                Morocco (UTC+1 · EU/US overlap)
-              </p>
-            </div>
-            <div className="rounded-xl border border-foreground/10 bg-foreground/[0.02] p-4">
-              <p className="text-xs uppercase tracking-widest text-muted mb-1">
-                Languages
-              </p>
-              <p className="font-semibold text-foreground">
-                English · French · Arabic
-              </p>
-            </div>
-          </div>
-        </Reveal>
-
-        <div className="space-y-6">
+        <div className="divide-y divide-foreground/10">
           {SERVICES.map((service, idx) => (
-            <Reveal key={service.name} delay={0.16 + idx * 0.05}>
-              <section className="rounded-xl border border-foreground/10 bg-foreground/[0.02] p-6">
-                <h2 className="text-xl font-semibold text-foreground mb-2">
-                  {service.name}
-                </h2>
-                <p className="text-muted text-sm sm:text-base leading-relaxed mb-4">
+            <Reveal key={service.name} delay={0.15 + idx * 0.05}>
+              <section className={idx === 0 ? "pb-8" : "py-8"}>
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-2">
+                  <h2 className="text-lg font-semibold text-foreground">
+                    {service.name}
+                  </h2>
+                  <Link
+                    href={service.proof.href}
+                    className="text-xs text-muted hover:text-foreground underline decoration-foreground/25 underline-offset-4 hover:decoration-foreground transition-colors shrink-0"
+                  >
+                    {service.proof.label} →
+                  </Link>
+                </div>
+                <p className="text-muted text-sm sm:text-base leading-relaxed mb-3">
                   {service.summary}
                 </p>
                 <ul className="space-y-1.5 text-sm text-muted list-disc ml-4 mb-4">
@@ -213,33 +195,25 @@ export default function ServicesPage() {
                     <li key={d}>{d}</li>
                   ))}
                 </ul>
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-foreground/10">
-                  <div className="flex flex-wrap gap-1.5">
-                    {service.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 text-xs text-muted rounded-md bg-foreground/5"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <Link
-                    href={service.proof.href}
-                    className="text-xs font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground transition-colors"
-                  >
-                    See work: {service.proof.label} →
-                  </Link>
+                <div className="flex flex-wrap gap-2">
+                  {service.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-1 text-xs text-muted rounded-lg bg-foreground/5 shadow-[inset_0_1px_0.25px_0.25px_rgba(255,255,255,0.1)] drop-shadow-lg"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
               </section>
             </Reveal>
           ))}
         </div>
 
-        <Reveal delay={0.38}>
-          <div className="mt-14 rounded-xl border border-foreground/15 bg-foreground/[0.03] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <Reveal delay={0.35}>
+          <div className="mt-8 pt-8 border-t border-foreground/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 className="text-lg font-semibold text-foreground mb-1">
+              <h2 className="text-base font-semibold text-foreground mb-1">
                 Ready to discuss a project or remote role?
               </h2>
               <p className="text-sm text-muted">
@@ -247,7 +221,7 @@ export default function ServicesPage() {
                 contact section.
               </p>
             </div>
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-4 shrink-0 text-sm">
               <Link
                 href="/#CONTACT"
                 className="inline-flex items-center rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background hover:opacity-90 transition-opacity"
@@ -256,7 +230,7 @@ export default function ServicesPage() {
               </Link>
               <Link
                 href="/faq"
-                className="inline-flex items-center rounded-lg border border-foreground/15 px-3.5 py-2 text-sm text-foreground hover:bg-foreground/5 transition-colors"
+                className="text-muted hover:text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground transition-colors"
               >
                 FAQ
               </Link>

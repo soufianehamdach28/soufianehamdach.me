@@ -3,7 +3,7 @@
 > Full Stack Developer & Mobile Engineer based in Morocco specializing in Next.js, React Native, NestJS, Laravel (PHP), PostgreSQL, real-time WebSockets, and AI/MCP tooling.
 
 ## About & Hiring
-Soufiane Hamdach (Hamdach Soufiane) builds production full-stack web applications, cross-platform mobile apps, real-time systems, and AI/MCP developer tools. Open to **full-time remote engineering roles** and **freelance client projects** across Europe, North America, and MENA (English, French, Arabic · UTC+1).
+Soufiane Hamdach (Hamdach Soufiane) builds production full-stack web applications, cross-platform mobile apps, real-time systems, and AI/MCP developer tools. Open to **full-time remote engineering roles** and **freelance client projects** across Europe, North America, and MENA (English, French, Arabic · UTC+0).
 
 - Website: https://soufianehamdach.me
 - Services & Hiring: https://soufianehamdach.me/services

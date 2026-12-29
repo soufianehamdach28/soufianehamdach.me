@@ -112,13 +112,13 @@ export default function FaqPage() {
                   <h2 className="text-xs font-semibold uppercase tracking-widest text-muted mb-5">
                     {category}
                   </h2>
-                  <div className="space-y-6">
-                    {items.map((item) => (
+                  <div className="divide-y divide-foreground/10">
+                    {items.map((item, idx) => (
                       <div
                         key={item.question}
-                        className="rounded-xl border border-foreground/10 bg-foreground/[0.02] p-5"
+                        className={idx === 0 ? "pb-6" : "py-6"}
                       >
-                        <h3 className="text-base sm:text-lg font-semibold text-foreground mb-2">
+                        <h3 className="text-base sm:text-lg font-medium text-foreground mb-2">
                           {item.question}
                         </h3>
                         <p className="text-muted text-sm sm:text-base leading-relaxed">

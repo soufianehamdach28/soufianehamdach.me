@@ -131,18 +131,27 @@ const mdxComponents = {
     />
   ),
   table: (props: React.ComponentProps<"table">) => (
-    <div className="my-6 overflow-x-auto rounded-lg border border-foreground/10">
+    <div className="my-8 overflow-x-auto">
       <table className="w-full text-left text-sm border-collapse" {...props} />
     </div>
   ),
   thead: (props: React.ComponentProps<"thead">) => (
-    <thead className="bg-foreground/5 text-foreground" {...props} />
+    <thead className="border-b border-foreground/15" {...props} />
+  ),
+  tr: (props: React.ComponentProps<"tr">) => (
+    <tr
+      className="border-b border-foreground/5 last:border-b-0 transition-colors hover:bg-foreground/[0.02]"
+      {...props}
+    />
   ),
   th: (props: React.ComponentProps<"th">) => (
-    <th className="px-4 py-2.5 font-semibold border-b border-foreground/10" {...props} />
+    <th
+      className="py-3 pr-5 text-xs font-medium uppercase tracking-wider text-foreground/80 whitespace-nowrap"
+      {...props}
+    />
   ),
   td: (props: React.ComponentProps<"td">) => (
-    <td className="px-4 py-2.5 text-muted border-b border-foreground/5 align-top" {...props} />
+    <td className="py-3.5 pr-5 text-muted leading-relaxed align-top" {...props} />
   ),
 };
 
@@ -283,11 +292,11 @@ export default async function BlogPostPage({
 
         {post.keyTakeaways && post.keyTakeaways.length > 0 && (
           <Reveal delay={0.22}>
-            <aside className="mb-10 rounded-xl border border-foreground/10 bg-foreground/[0.03] p-5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-foreground mb-3">
+            <aside className="mb-10 border-l-2 border-foreground/20 pl-5 py-1">
+              <p className="text-xs font-semibold uppercase tracking-widest text-foreground mb-2.5">
                 Key Takeaways
               </p>
-              <ul className="space-y-2 text-sm text-muted leading-relaxed list-disc ml-4">
+              <ul className="space-y-1.5 text-sm text-muted leading-relaxed list-disc ml-4">
                 {post.keyTakeaways.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
@@ -310,13 +319,15 @@ export default async function BlogPostPage({
               </p>
               <Link
                 href={`/projects/${relatedProject.slug}`}
-                className="group block rounded-xl border border-foreground/10 bg-foreground/[0.02] p-5 hover:border-foreground/25 transition-colors"
+                className="group block -mx-3 rounded-xl px-3 py-3 hover:bg-foreground/5 transition-colors duration-200"
               >
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="text-base font-semibold text-foreground group-hover:underline underline-offset-4">
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="text-base font-medium text-foreground group-hover:underline underline-offset-4">
                     {relatedProject.title}
                   </span>
-                  <span className="text-xs text-muted">View case study →</span>
+                  <span className="text-xs text-muted group-hover:text-foreground transition-colors">
+                    View case study →
+                  </span>
                 </div>
                 <p className="text-sm text-muted leading-relaxed">
                   {relatedProject.description}
