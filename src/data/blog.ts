@@ -12,6 +12,21 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    title: "Laravel vs. NestJS for Production APIs: Architecture Trade-Offs",
+    seoTitle: "Laravel vs NestJS for Production APIs",
+    slug: "laravel-vs-nestjs-enterprise-apis",
+    description:
+      "Practical comparison of Laravel (PHP) vs. NestJS (TypeScript) for production APIs paired with Next.js and React Native—ORMs, queues, and WebSockets.",
+    date: "2026-12-29",
+    readingTime: "5 min read",
+    tags: ["Laravel", "NestJS", "Next.js", "PostgreSQL", "MySQL", "Architecture"],
+    keyTakeaways: [
+      "Laravel excels at rapid enterprise CRUD APIs and SaaS backends with Eloquent ORM, Sanctum auth, and Horizon queues built in.",
+      "NestJS excels when sharing TypeScript types with Next.js/React Native or running high-concurrency Socket.IO, BullMQ, and AI/MCP workloads.",
+      "Both backends pair cleanly with a Next.js App Router frontend over REST/JSON and run reliably with Docker, Redis, and PostgreSQL/MySQL.",
+    ],
+  },
+  {
     title: "MCP Server Transport Architecture: stdio vs. Streamable HTTP in TypeScript",
     seoTitle: "MCP Transports: stdio vs Streamable HTTP",
     slug: "mcp-transport-architecture-stdio-vs-streamable-http",

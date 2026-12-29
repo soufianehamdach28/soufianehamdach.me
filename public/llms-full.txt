@@ -73,6 +73,7 @@ Soufiane Hamdach is a Full Stack Developer and Mobile Engineer focused on shippi
 - **Education**: Specialized Technician in Digital Development (Full Stack Web), Institut Spécialisé de Technologie Appliquée (ISTA) · OFPPT, Morocco (2021 – 2024).
 
 ## Engineering Blog & Original Research (https://soufianehamdach.me/blog | RSS: https://soufianehamdach.me/rss.xml)
+- **Laravel vs. NestJS for Production APIs: Architecture Trade-Offs** (https://soufianehamdach.me/blog/laravel-vs-nestjs-enterprise-apis): Structured comparison matrix of Laravel (PHP, Eloquent, Sanctum, Horizon) vs. NestJS (TypeScript, Prisma, BullMQ, Socket.IO) paired with Next.js and React Native.
 - **MCP Server Transport Architecture: stdio vs. Streamable HTTP in TypeScript** (https://soufianehamdach.me/blog/mcp-transport-architecture-stdio-vs-streamable-http): Original comparison matrix and production trade-offs (latency, auth, caching, stderr logging, payload normalization) from building Shopify Product MCP.
 - **Building End-to-End Encrypted Chat with Web Crypto API in Next.js & NestJS** (https://soufianehamdach.me/blog/e2ee-chat-web-crypto-nextjs-nestjs): ECDH P-256, HKDF, AES-256-GCM, encrypted media attachments, and 6-digit PIN backup with server-side envelope encryption.
 - **Building a Shopify Product Catalog MCP Server for Claude & AI Agents** (https://soufianehamdach.me/blog/shopify-product-catalog-mcp-server): Designing 6 targeted MCP tools over Streamable HTTP & stdio with SSRF protection and 60s caching.

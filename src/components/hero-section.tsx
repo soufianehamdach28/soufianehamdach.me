@@ -18,6 +18,10 @@ export default function HeroSection() {
           style={{ fontFamily: "Exposure-50" }}
         >
           hey, I<span className="font-sans">&apos;</span>m Soufiane
+          <span className="sr-only">
+            {" "}
+            Hamdach — Full Stack Developer &amp; Mobile Engineer
+          </span>
         </h1>
         <ThemeToggle />
       </div>

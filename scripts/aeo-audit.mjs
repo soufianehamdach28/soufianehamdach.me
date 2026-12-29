@@ -282,7 +282,9 @@ function runAeoChecks(robotsTxt, llmsTxt, llmsFullTxt, pageResults) {
 
   // 4. BlogPosting schema + Key Takeaways coverage
   const blogDetailPages = pageResults.filter((p) => p.path.startsWith("/blog/"));
-  const withSchema = blogDetailPages.filter((p) => p.jsonLdTypes.includes("BlogPosting")).length;
+  const withSchema = blogDetailPages.filter((p) =>
+    p.jsonLdTypes.some((t) => t.includes("BlogPosting")),
+  ).length;
   const withTakeaways = blogDetailPages.filter((p) => p.hasKeyTakeaways).length;
   checks.push({
     name: "BlogPosting schema & Key Takeaways",

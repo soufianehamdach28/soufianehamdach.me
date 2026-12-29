@@ -1,5 +1,6 @@
 import { ProjectUrl } from "@/components/projects/project-url";
 import { Reveal } from "@/components/ui/reveal";
+import { blogPosts } from "@/data/blog";
 import { projects } from "@/data/projects";
 import fs from "fs";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -130,6 +131,7 @@ export default async function ProjectDetailPage({
   }
 
   const projectUrl = `https://soufianehamdach.me/projects/${project.slug}`;
+  const relatedPosts = blogPosts.filter((b) => b.projectSlug === project.slug);
   const isGitHubUrl = project.url?.includes("github.com");
   const jsonLd = [
     {
@@ -255,12 +257,59 @@ export default async function ProjectDetailPage({
           </div>
         </Reveal>
 
+        {/* Key Takeaways summary for readers & AI engines */}
+        {project.longDescription && (
+          <Reveal delay={0.32}>
+            <aside className="mb-10 rounded-xl border border-foreground/10 bg-foreground/[0.03] p-5">
+              <p className="text-xs font-semibold uppercase tracking-widest text-foreground mb-2">
+                Key Takeaways
+              </p>
+              <p className="text-sm text-muted leading-relaxed mb-3">
+                {project.longDescription}
+              </p>
+              <p className="text-xs text-muted">
+                <strong className="text-foreground">Core stack:</strong>{" "}
+                {project.tags.join(" · ")}
+              </p>
+            </aside>
+          </Reveal>
+        )}
+
         {/* MDX content */}
         <Reveal delay={0.35}>
           <div className="mdx-content">
             <MDXRemote source={mdxSource} components={mdxComponents} />
           </div>
         </Reveal>
+
+        {relatedPosts.length > 0 && (
+          <Reveal delay={0.38}>
+            <div className="mt-14 pt-8 border-t border-foreground/10">
+              <p className="text-xs font-semibold uppercase tracking-widest text-muted mb-3">
+                Related Engineering Articles
+              </p>
+              <div className="space-y-3">
+                {relatedPosts.map((post) => (
+                  <Link
+                    key={post.slug}
+                    href={`/blog/${post.slug}`}
+                    className="group block rounded-xl border border-foreground/10 bg-foreground/[0.02] p-4 hover:border-foreground/25 transition-colors"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="text-sm sm:text-base font-semibold text-foreground group-hover:underline underline-offset-4">
+                        {post.title}
+                      </span>
+                      <span className="text-xs text-muted shrink-0">Read →</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                      {post.description}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        )}
       </div>
     </div>
   );

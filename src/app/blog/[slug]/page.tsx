@@ -180,7 +180,7 @@ export default async function BlogPostPage({
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "BlogPosting",
+      "@type": ["BlogPosting", "TechArticle"],
       headline: post.title,
       description: post.description,
       datePublished: post.date,
@@ -324,6 +324,26 @@ export default async function BlogPostPage({
             </div>
           </Reveal>
         )}
+
+        <Reveal delay={0.32}>
+          <div className="mt-10 pt-6 border-t border-foreground/10 flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
+            <span>Building a similar architecture or hiring a full-stack engineer?</span>
+            <div className="flex items-center gap-4">
+              <Link
+                href="/faq"
+                className="text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground transition-colors"
+              >
+                Read FAQ
+              </Link>
+              <Link
+                href="/#CONTACT"
+                className="text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground transition-colors"
+              >
+                Get in Touch
+              </Link>
+            </div>
+          </div>
+        </Reveal>
       </article>
     </div>
   );

@@ -1,6 +1,6 @@
 # Soufiane Hamdach
 
-> Full Stack Developer & Mobile Engineer based in Morocco specializing in Next.js, React Native, NestJS, PostgreSQL, real-time WebSockets, and AI/MCP tooling.
+> Full Stack Developer & Mobile Engineer based in Morocco specializing in Next.js, React Native, NestJS, Laravel (PHP), PostgreSQL, real-time WebSockets, and AI/MCP tooling.
 
 ## About
 Soufiane Hamdach (Hamdach Soufiane) builds production full-stack web applications, cross-platform mobile apps, and AI-integrated developer tools. Open to remote software engineering roles and select freelance engagements.
@@ -30,6 +30,7 @@ Soufiane Hamdach (Hamdach Soufiane) builds production full-stack web application
 ## Engineering Blog & Original Reference Guides
 - [Blog Index](https://soufianehamdach.me/blog)
 - [RSS Feed](https://soufianehamdach.me/rss.xml)
+- [Laravel vs. NestJS for Production APIs: Architecture Trade-Offs](https://soufianehamdach.me/blog/laravel-vs-nestjs-enterprise-apis)
 - [MCP Server Transport Architecture: stdio vs. Streamable HTTP in TypeScript](https://soufianehamdach.me/blog/mcp-transport-architecture-stdio-vs-streamable-http)
 - [Building End-to-End Encrypted Chat with Web Crypto API in Next.js & NestJS](https://soufianehamdach.me/blog/e2ee-chat-web-crypto-nextjs-nestjs)
 - [Building a Shopify Product Catalog MCP Server for Claude & AI Agents](https://soufianehamdach.me/blog/shopify-product-catalog-mcp-server)
