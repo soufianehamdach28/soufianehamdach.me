@@ -137,3 +137,85 @@ svg {
   font-weight: 500;
   white-space: nowrap;
 }
+
+/* Infinite horizontal tech stack marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 44s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 48s linear infinite;
+  will-change: transform;
+}
+
+.tech-marquee-row:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+.tech-marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
+
+/* Smooth animated shimmer border for New Year 2026 -> 2027 pill */
+@keyframes new-year-border-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.new-year-pill-border {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--foreground) 10%, transparent),
+    color-mix(in srgb, var(--foreground) 42%, transparent),
+    color-mix(in srgb, var(--muted) 50%, transparent),
+    color-mix(in srgb, var(--foreground) 10%, transparent)
+  );
+  background-size: 240% 240%;
+  animation: new-year-border-flow 4.5s ease-in-out infinite;
+}

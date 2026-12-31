@@ -3,14 +3,14 @@ import { blogPosts } from "@/data/blog";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Engineering Blog & Technical Articles",
+  title: "Engineering Articles & Technical Guides",
   description:
     "Technical articles by Soufiane Hamdach on Next.js, NestJS, React Native, Web Crypto E2EE, BullMQ, and Model Context Protocol (MCP) servers.",
   alternates: {
     canonical: "/blog",
   },
   openGraph: {
-    title: "Engineering Blog & Technical Articles — Soufiane Hamdach",
+    title: "Engineering Articles & Technical Guides — Soufiane Hamdach",
     description:
       "Technical articles on full-stack architecture, real-time systems, mobile engineering, and AI/MCP tooling.",
     url: "https://soufianehamdach.me/blog",
@@ -56,7 +56,7 @@ export default function BlogPage() {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Blog",
+          name: "Articles",
           item: "https://soufianehamdach.me/blog",
         },
       ],

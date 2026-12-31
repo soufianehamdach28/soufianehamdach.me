@@ -9,14 +9,22 @@ import {
 } from "@/components/ui/svg-icons";
 import { trackEvent } from "@/lib/analytics";
 import { ArrowUpRight, BookOpen, Briefcase, Check, Copy, HelpCircle, Loader2, RefreshCw, ShieldCheck } from "lucide-react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function ContactSection() {
   const { isVerified, status, email, retry } = useTurnstile();
   const [copied, setCopied] = useState(false);
   const [isMailHovered, setIsMailHovered] = useState(false);
+  const [yearDigit, setYearDigit] = useState<"6" | "7">("6");
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setYearDigit((prev) => (prev === "6" ? "7" : "6"));
+    }, 3200);
+    return () => window.clearInterval(interval);
+  }, []);
 
   const handleCopyEmail = async () => {
     if (!email) return;
@@ -112,7 +120,23 @@ export default function ContactSection() {
       </div>
 
       <footer className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-foreground/10 pt-6 text-sm text-muted">
-        <p>Soufiane Hamdach · Based in Morocco</p>
+        <p className="inline-flex items-center tabular-nums">
+          <span>Soufiane Hamdach · © 202</span>
+          <span className="relative inline-flex h-5 w-[0.62em] items-center justify-center overflow-hidden">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={yearDigit}
+                initial={{ y: 12, opacity: 0, filter: "blur(2px)" }}
+                animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                exit={{ y: -12, opacity: 0, filter: "blur(2px)" }}
+                transition={{ type: "spring", stiffness: 220, damping: 20 }}
+                className="text-foreground font-medium"
+              >
+                {yearDigit}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+        </p>
         <div className="flex items-center gap-4">
           <Link
             href="/services"
@@ -125,11 +149,11 @@ export default function ContactSection() {
           </Link>
           <Link
             href="/blog"
-            aria-label="Blog"
+            aria-label="Articles"
             className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors duration-200"
           >
             <BookOpen className="h-4 w-4" />
-            <span>Blog</span>
+            <span>Articles</span>
           </Link>
           <Link
             href="/faq"

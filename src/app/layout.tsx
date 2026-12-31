@@ -1,6 +1,7 @@
 import MaintenancePage from "@/components/maintenance-page";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TurnstileProvider } from "@/components/turnstile-provider";
+import NewYearOverlay from "@/components/ui/new-year-overlay";
 import SnowfallWrapper from "@/components/ui/snowfall-wrapper";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -252,6 +253,7 @@ export default function RootLayout({
         >
           <TurnstileProvider>
             <SnowfallWrapper />
+            <NewYearOverlay />
             {isMaintenanceActive ? <MaintenancePage /> : children}
           </TurnstileProvider>
         </ThemeProvider>

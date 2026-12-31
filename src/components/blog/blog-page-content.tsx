@@ -2,9 +2,15 @@
 
 import { ArrowUpRightIcon } from "@/components/ui/svg-icons";
 import { blogPosts } from "@/data/blog";
+import { Eye } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+const WORKER_BASE_URL = (
+  process.env.NEXT_PUBLIC_TURNSTILE_VERIFY_URL ||
+  "https://soufiane-portfolio-gate.vetsho22.workers.dev"
+).replace(/\/$/, "");
 
 function formatDate(isoDate: string): string {
   const [year, month, day] = isoDate.split("-").map(Number);
@@ -19,6 +25,25 @@ function formatDate(isoDate: string): string {
 
 export default function BlogPageContent() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [viewCounts, setViewCounts] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    const slugs = blogPosts.map((p) => p.slug).join(",");
+    fetch(`${WORKER_BASE_URL}/views?slugs=${encodeURIComponent(slugs)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { views?: Record<string, number> } | null) => {
+        if (!cancelled && data?.views) {
+          setViewCounts(data.views);
+        }
+      })
+      .catch(() => {
+        // Fail silently
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -41,7 +66,7 @@ export default function BlogPageContent() {
               />
             </svg>
           </div>
-          <h1 className="text-foreground font-bold text-xl">Blog</h1>
+          <h1 className="text-foreground font-bold text-xl">Articles</h1>
         </Link>
 
         <p className="text-muted text-base mb-12">
@@ -79,6 +104,18 @@ export default function BlogPageContent() {
                       <time dateTime={post.date}>{formatDate(post.date)}</time>
                       <span>·</span>
                       <span>{post.readingTime}</span>
+                      {typeof viewCounts[post.slug] === "number" && (
+                        <>
+                          <span>·</span>
+                          <span className="inline-flex items-center gap-1 tabular-nums">
+                            <Eye className="h-3 w-3" aria-hidden="true" />
+                            <span>
+                              {viewCounts[post.slug].toLocaleString()}{" "}
+                              {viewCounts[post.slug] === 1 ? "read" : "reads"}
+                            </span>
+                          </span>
+                        </>
+                      )}
                     </div>
 
                     <div className="flex items-start gap-2 mb-2">

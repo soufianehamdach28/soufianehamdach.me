@@ -9,8 +9,28 @@ import {
   // InstagramIcon,
 } from "@/components/ui/svg-icons";
 import { trackEvent } from "@/lib/analytics";
+import { Calendar, Clock, MapPin } from "lucide-react";
+import { useEffect, useState } from "react";
+
+function getMoroccoTime(): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Casablanca",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(new Date());
+}
 
 export default function HeroSection() {
+  const [localTime, setLocalTime] = useState<string>("");
+
+  useEffect(() => {
+    const update = () => setLocalTime(getMoroccoTime());
+    update();
+    const interval = window.setInterval(update, 30_000);
+    return () => window.clearInterval(interval);
+  }, []);
+
   return (
     <div>
       <div className="flex flex-row justify-between gap-3 mb-3">
@@ -26,10 +46,14 @@ export default function HeroSection() {
         </h1>
         <ThemeToggle />
       </div>
+
       <p className="text-lg font-sans text-muted mb-3">
         full stack developer &amp; mobile engineer
       </p>
-      <div className="flex flex-row gap-3 mb-8">
+
+      {/* Social icons on the left, Morocco · local time · Coding since 2021 on the same line */}
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div className="flex flex-row items-center gap-3">
           {/* LinkedIn Profile */}
           <a
             href="https://www.linkedin.com/in/soufianehamdach/"
@@ -72,33 +96,24 @@ export default function HeroSection() {
           >
             <MailIcon className="text-muted hover:text-foreground transition-colors duration-200" />
           </a>
-
-          {/* X / Twitter (kept commented out for future use) */}
-          {/*
-          <a
-            href="https://x.com/your_handle"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="X (Twitter)"
-            className="hover:scale-105 active:scale-[0.96] transition-transform duration-[160ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
-          >
-            <XIcon className="text-muted hover:text-foreground transition-colors duration-200" />
-          </a>
-          */}
-
-          {/* Instagram (kept commented out for future use) */}
-          {/*
-          <a
-            href="https://www.instagram.com/your_handle"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-            className="hover:scale-105 active:scale-[0.96] transition-transform duration-[160ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
-          >
-            <InstagramIcon className="text-muted hover:text-foreground transition-colors duration-200" />
-          </a>
-          */}
         </div>
+
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm font-bold text-muted">
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Morocco</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 tabular-nums">
+            <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{localTime || "--:--"} local time</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>Coding since 2021</span>
+          </span>
+        </div>
+      </div>
+
       <p className="text-lg text-muted mb-8">
         I build high-performance full-stack web applications, cross-platform mobile apps, and AI tools from Morocco.
         I care deeply about the details —{" "}

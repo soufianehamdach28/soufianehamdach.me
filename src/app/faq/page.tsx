@@ -147,7 +147,7 @@ export default function FaqPage() {
                 href="/blog"
                 className="text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground transition-colors"
               >
-                Read Blog
+                Read Articles
               </Link>
               <Link
                 href="/#CONTACT"

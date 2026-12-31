@@ -1,3 +1,5 @@
+import ArticleReadTracker from "@/components/blog/article-read-tracker";
+// import ArticleReadTracker from "@/components/blog/article-read-tracker";
 import { Reveal } from "@/components/ui/reveal";
 import { blogPosts } from "@/data/blog";
 import { projects } from "@/data/projects";
@@ -219,7 +221,7 @@ export default async function BlogPostPage({
         {
           "@type": "ListItem",
           position: 2,
-          name: "Blog",
+          name: "Articles",
           item: "https://soufianehamdach.me/blog",
         },
         {
@@ -258,15 +260,16 @@ export default async function BlogPostPage({
                 />
               </svg>
             </div>
-            <span className="text-foreground font-bold text-xl">Blog</span>
+            <span className="text-foreground font-bold text-xl">Articles</span>
           </Link>
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="flex items-center gap-2 text-sm text-muted mb-3">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-muted mb-3">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             <span>·</span>
             <span>{post.readingTime}</span>
+            <ArticleReadTracker slug={post.slug} title={post.title} />
           </div>
           <h1 className="text-3xl sm:text-4xl font-exposure text-foreground font-black mb-4 leading-tight">
             {post.title}

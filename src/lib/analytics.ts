@@ -3,7 +3,8 @@ export type AnalyticsEventName =
   | "contact_email_copy"
   | "cv_download"
   | "social_profile_click"
-  | "services_nav_click";
+  | "services_nav_click"
+  | "article_read";
 
 export function trackEvent(
   eventName: AnalyticsEventName,
