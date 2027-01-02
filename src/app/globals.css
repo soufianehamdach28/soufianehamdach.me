@@ -194,28 +194,3 @@ svg {
     animation: none;
   }
 }
-
-/* Smooth animated shimmer border for New Year 2026 -> 2027 pill */
-@keyframes new-year-border-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.new-year-pill-border {
-  background: linear-gradient(
-    120deg,
-    color-mix(in srgb, var(--foreground) 10%, transparent),
-    color-mix(in srgb, var(--foreground) 42%, transparent),
-    color-mix(in srgb, var(--muted) 50%, transparent),
-    color-mix(in srgb, var(--foreground) 10%, transparent)
-  );
-  background-size: 240% 240%;
-  animation: new-year-border-flow 4.5s ease-in-out infinite;
-}
