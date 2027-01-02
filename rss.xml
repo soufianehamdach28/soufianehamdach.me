@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Soufiane Hamdach — Engineering Blog</title>
+    <link>https://soufianehamdach.me/blog</link>
+    <description>Technical articles by Soufiane Hamdach on Next.js, NestJS, React Native, Web Crypto E2EE, BullMQ, and Model Context Protocol (MCP) servers.</description>
+    <language>en-us</language>
+    <atom:link href="https://soufianehamdach.me/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Laravel vs. NestJS for Production APIs in 2027: Architecture Trade-Offs</title>
+      <link>https://soufianehamdach.me/blog/laravel-vs-nestjs-enterprise-apis</link>
+      <guid isPermaLink="true">https://soufianehamdach.me/blog/laravel-vs-nestjs-enterprise-apis</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Practical 2027 comparison of Laravel (PHP) vs. NestJS (TypeScript) for production APIs paired with Next.js and React Native—ORMs, queues, and WebSockets.</description>
+      <category>Laravel</category><category>NestJS</category><category>Next.js</category><category>PostgreSQL</category><category>MySQL</category><category>Architecture</category>
+    </item>
+    <item>
+      <title>MCP Server Transport Architecture: stdio vs. Streamable HTTP in TypeScript</title>
+      <link>https://soufianehamdach.me/blog/mcp-transport-architecture-stdio-vs-streamable-http</link>
+      <guid isPermaLink="true">https://soufianehamdach.me/blog/mcp-transport-architecture-stdio-vs-streamable-http</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A practical TypeScript comparison of stdio vs. Streamable HTTP transports for Model Context Protocol (MCP) servers, from building Shopify Product MCP.</description>
+      <category>MCP</category><category>TypeScript</category><category>AI Agents</category><category>Architecture</category><category>Node.js</category>
+    </item>
+    <item>
+      <title>Building End-to-End Encrypted Chat with Web Crypto API in Next.js &amp; NestJS</title>
+      <link>https://soufianehamdach.me/blog/e2ee-chat-web-crypto-nextjs-nestjs</link>
+      <guid isPermaLink="true">https://soufianehamdach.me/blog/e2ee-chat-web-crypto-nextjs-nestjs</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How I designed browser-native 1-on-1 end-to-end encryption using ECDH P-256, HKDF, and AES-256-GCM with encrypted media and PIN key backup in Sayplaza.</description>
+      <category>Next.js</category><category>NestJS</category><category>Web Crypto API</category><category>E2EE</category><category>Socket.IO</category>
+    </item>
+    <item>
+      <title>Building a Shopify Product Catalog MCP Server for Claude &amp; AI Agents</title>
+      <link>https://soufianehamdach.me/blog/shopify-product-catalog-mcp-server</link>
+      <guid isPermaLink="true">https://soufianehamdach.me/blog/shopify-product-catalog-mcp-server</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Designing a Model Context Protocol (MCP) server over Streamable HTTP and stdio to let AI agents search, filter, and compare public Shopify store catalogs.</description>
+      <category>MCP</category><category>TypeScript</category><category>AI Agents</category><category>Shopify</category><category>Node.js</category>
+    </item>
+    <item>
+      <title>Async AI Study Pipelines in React Native with NestJS, BullMQ, and Redis</title>
+      <link>https://soufianehamdach.me/blog/async-ai-pipelines-react-native-nestjs-bullmq</link>
+      <guid isPermaLink="true">https://soufianehamdach.me/blog/async-ai-pipelines-react-native-nestjs-bullmq</guid>
+      <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Offloading PDF parsing, LLM summarization, flashcard generation, and grounded citations to background queues so mobile clients stay fast and responsive.</description>
+      <category>React Native</category><category>NestJS</category><category>BullMQ</category><category>Redis</category><category>LLM</category>
+    </item>
+  </channel>
+</rss>
