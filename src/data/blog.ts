@@ -12,12 +12,12 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
-    title: "Laravel vs. NestJS for Production APIs: Architecture Trade-Offs",
-    seoTitle: "Laravel vs NestJS for Production APIs",
+    title: "Laravel vs. NestJS for Production APIs in 2027: Architecture Trade-Offs",
+    seoTitle: "Laravel vs NestJS for Production APIs (2027)",
     slug: "laravel-vs-nestjs-enterprise-apis",
     description:
-      "Practical comparison of Laravel (PHP) vs. NestJS (TypeScript) for production APIs paired with Next.js and React Native—ORMs, queues, and WebSockets.",
-    date: "2026-12-29",
+      "Practical 2027 comparison of Laravel (PHP) vs. NestJS (TypeScript) for production APIs paired with Next.js and React Native—ORMs, queues, and WebSockets.",
+    date: "2027-01-02",
     readingTime: "5 min read",
     tags: ["Laravel", "NestJS", "Next.js", "PostgreSQL", "MySQL", "Architecture"],
     keyTakeaways: [
